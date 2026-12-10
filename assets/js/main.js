@@ -109,7 +109,7 @@
     }
     function check(input) {
       var v = input.value.trim();
-      if (!v) return ds.vRequired;
+      if (!v) return input.tagName === 'SELECT' ? ds.vSelect : ds.vRequired;
       if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return ds.vEmail;
       if (input.type === 'tel' && !/^\+?[0-9 ]{8,19}$/.test(v)) return ds.vPhone;
       if (input.type === 'url') {
@@ -119,9 +119,10 @@
       if (input.minLength > 0 && v.length < input.minLength) return input.tagName === 'TEXTAREA' ? ds.vShort : ds.vRequired;
       return '';
     }
-    var fields = $$('input:not([name=_honey]),textarea', form);
+    var fields = $$('input:not([name=_honey]),textarea,select', form);
     fields.forEach(function (f) {
       f.addEventListener('blur', function () { if (f.value) setErr(f, check(f)); });
+      f.addEventListener('change', function () { if (f.tagName === 'SELECT') setErr(f, check(f)); });
       f.addEventListener('input', function () { if (f.getAttribute('aria-invalid')) setErr(f, check(f)); });
     });
     var site = $('#f-site', form);
@@ -151,6 +152,7 @@
         email: form.elements.email.value.trim().slice(0, 120),
         whatsapp: form.elements.whatsapp.value.trim().slice(0, 20),
         website: form.elements.website.value.trim().slice(0, 200),
+        monthly_sales: form.elements.sales.value.slice(0, 40),
         problem: form.elements.problem.value.trim().slice(0, 1200),
         language: root.lang,
         _subject: 'طلب تدقيق مجاني | mr-profit.net',

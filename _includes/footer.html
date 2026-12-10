@@ -23,11 +23,10 @@
     </nav>
     <div class="foot-col">
       <h2>{{ t.footer_reach }}</h2>
-      <ul>
-        <li><a href="tel:{{ s.phone }}" dir="ltr">{{ s.phone }}</a></li>
-        <li><a href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{{ t.whatsapp }}</a></li>
-        <li><a href="{{ s.instagram }}" target="_blank" rel="noopener noreferrer">{{ t.instagram }}</a></li>
-      </ul>
+      <div class="foot-social">
+        <a class="btn btn-wa" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include ic-whatsapp.svg %}{{ t.whatsapp }}</a>
+        <a class="btn btn-ig-dark" href="{{ s.instagram }}" target="_blank" rel="noopener noreferrer">{% include ic-instagram.svg %}{{ t.instagram }}</a>
+      </div>
     </div>
   </div>
   <div class="wrap foot-base">

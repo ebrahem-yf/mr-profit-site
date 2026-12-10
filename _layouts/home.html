@@ -118,7 +118,7 @@ layout: default
       <p class="svc-tag">{{ h.gmc.name }}</p>
       <h2 id="gmc-title" class="h2">{{ h.gmc.title }}</h2>
       <p class="pain">{{ h.gmc.pain }}</p>
-      <p>{{ h.gmc.lead }}</p>
+      {%- if h.gmc.lead and h.gmc.lead != "" %}<p>{{ h.gmc.lead }}</p>{% endif %}
       <ul class="checks">
         {%- for p in h.gmc.points %}<li>{{ p }}</li>{% endfor %}
       </ul>
@@ -139,6 +139,13 @@ layout: default
       <p class="svc-tag">{{ h.crm.name }}</p>
       <h2 id="crm-title" class="h2">{{ h.crm.title }}</h2>
       <p class="pain">{{ h.crm.pain }}</p>
+      {%- if h.crm.stat1_num %}
+      <figure class="crm-stats">
+        <div><strong class="num" dir="ltr">{{ h.crm.stat1_num }}</strong><span>{{ h.crm.stat1_text }}</span></div>
+        <div><strong class="num" dir="ltr">{{ h.crm.stat2_num }}</strong><span>{{ h.crm.stat2_text }}</span></div>
+        <figcaption><a href="{{ h.crm.stat_url }}" target="_blank" rel="noopener noreferrer">{{ h.crm.stat_source }}</a></figcaption>
+      </figure>
+      {%- endif %}
       <p>{{ h.crm.lead }}</p>
       <p class="crm-channels">{{ h.crm.channels }}</p>
     </div>
@@ -202,7 +209,7 @@ layout: default
     </div>
     <form class="audit-form" id="audit-form" novalidate
       data-endpoint="{% if s.formsubmit_id != '' %}https://formsubmit.co/ajax/{{ s.formsubmit_id }}{% endif %}"
-      data-v-required="{{ h.form.v_required }}" data-v-email="{{ h.form.v_email }}" data-v-phone="{{ h.form.v_phone }}" data-v-url="{{ h.form.v_url }}" data-v-short="{{ h.form.v_short }}"
+      data-v-required="{{ h.form.v_required }}" data-v-email="{{ h.form.v_email }}" data-v-phone="{{ h.form.v_phone }}" data-v-url="{{ h.form.v_url }}" data-v-short="{{ h.form.v_short }}" data-v-select="{{ h.form.v_select }}"
       data-sending="{{ h.form.sending }}" data-err="{{ h.form.err }}" data-wait="{{ h.form.wait }}">
       <div class="field">
         <label for="f-name">{{ h.form.name }}</label>
@@ -223,6 +230,14 @@ layout: default
         <label for="f-site">{{ h.form.site }}</label>
         <input id="f-site" name="website" type="url" autocomplete="url" inputmode="url" dir="ltr" placeholder="{{ h.form.site_ph }}" required maxlength="200">
         <p class="f-err" id="f-site-err"></p>
+      </div>
+      <div class="field field-wide">
+        <label for="f-sales">{{ h.form.sales }}</label>
+        <select id="f-sales" name="sales" required>
+          <option value="">{{ h.form.sales_ph }}</option>
+          {%- for o in h.form.sales_opts %}<option>{{ o }}</option>{% endfor %}
+        </select>
+        <p class="f-err" id="f-sales-err"></p>
       </div>
       <div class="field field-wide">
         <label for="f-problem">{{ h.form.problem }}</label>

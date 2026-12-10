@@ -437,7 +437,7 @@ collections:
           widget: string
         - name: team_text
           label: team_text
-          widget: string
+          widget: text
       - name: services_title
         label: services_title
         widget: string
@@ -509,7 +509,7 @@ collections:
           widget: string
         - name: lead
           label: الوصف
-          widget: text
+          widget: string
         - name: points
           label: النقاط
           widget: list
@@ -573,6 +573,24 @@ collections:
           widget: string
         - name: pain
           label: pain
+          widget: text
+        - name: stat1_num
+          label: stat1_num
+          widget: string
+        - name: stat1_text
+          label: stat1_text
+          widget: string
+        - name: stat2_num
+          label: stat2_num
+          widget: string
+        - name: stat2_text
+          label: stat2_text
+          widget: string
+        - name: stat_source
+          label: stat_source
+          widget: string
+        - name: stat_url
+          label: stat_url
           widget: string
         - name: lead
           label: الوصف
@@ -672,6 +690,18 @@ collections:
           widget: string
         - name: site_ph
           label: site_ph
+          widget: string
+        - name: sales
+          label: sales
+          widget: string
+        - name: sales_ph
+          label: sales_ph
+          widget: string
+        - name: sales_opts
+          label: sales_opts
+          widget: list
+        - name: v_select
+          label: v_select
           widget: string
         - name: problem
           label: problem
@@ -774,7 +804,7 @@ collections:
           widget: string
         - name: team_text
           label: team_text
-          widget: string
+          widget: text
       - name: services_title
         label: services_title
         widget: string
@@ -846,7 +876,7 @@ collections:
           widget: text
         - name: lead
           label: الوصف
-          widget: text
+          widget: string
         - name: points
           label: النقاط
           widget: list
@@ -911,6 +941,24 @@ collections:
         - name: pain
           label: pain
           widget: text
+        - name: stat1_num
+          label: stat1_num
+          widget: string
+        - name: stat1_text
+          label: stat1_text
+          widget: text
+        - name: stat2_num
+          label: stat2_num
+          widget: string
+        - name: stat2_text
+          label: stat2_text
+          widget: string
+        - name: stat_source
+          label: stat_source
+          widget: string
+        - name: stat_url
+          label: stat_url
+          widget: string
         - name: lead
           label: الوصف
           widget: text
@@ -1009,6 +1057,18 @@ collections:
           widget: string
         - name: site_ph
           label: site_ph
+          widget: string
+        - name: sales
+          label: sales
+          widget: string
+        - name: sales_ph
+          label: sales_ph
+          widget: string
+        - name: sales_opts
+          label: sales_opts
+          widget: list
+        - name: v_select
+          label: v_select
           widget: string
         - name: problem
           label: problem
