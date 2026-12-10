@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- include alt.html -%}
+{%- assign posts = site.posts | where: "lang", lang -%}
+<section class="doc">
+  <header class="doc-head">
+    <div class="wrap">
+      <h1 class="h1">{{ t.blog_title }}</h1>
+      <p class="lead">{{ t.blog_intro }}</p>
+    </div>
+  </header>
+  <div class="wrap">
+    {%- if posts.size == 0 %}<p>{{ t.no_posts }}</p>{% endif %}
+    <ul class="post-list">
+      {%- for p in posts %}
+      <li class="post-item">
+        <a href="{{ p.url }}">
+          <span class="pi-cat">{{ p.category_label }}</span>
+          <h2>{{ p.title }}</h2>
+          <p>{{ p.description | default: p.excerpt | strip_html | truncate: 170 }}</p>
+          <span class="pi-meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%Y-%m-%d' }}</time></span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

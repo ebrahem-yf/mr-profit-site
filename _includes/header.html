@@ -1,0 +1,28 @@
+{%- if lang == 'en' -%}{%- assign blog_url = '/en/blog/' -%}{%- else -%}{%- assign blog_url = '/blog/' -%}{%- endif -%}
+{%- assign about = site.pages | where: "ref", "about" | where: "lang", lang | first -%}
+{%- assign contactp = site.pages | where: "ref", "contact" | where: "lang", lang | first -%}
+<a class="skip" href="#main">{{ t.skip }}</a>
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="{{ home_url }}" aria-label="Mr Profit">MRP</a>
+    <nav class="nav" id="site-nav" aria-label="{{ t.menu }}">
+      <ul class="nav-list">
+        <li class="has-sub">
+          <button class="nav-link sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services">{{ t.services }}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <ul class="sub" id="sub-services">
+            <li><a href="{{ home_url }}#seo"><span class="dot dot-seo"></span>{{ t.seo }}</a></li>
+            <li><a href="{{ home_url }}#ads"><span class="dot dot-ads"></span>{{ t.ads }}</a></li>
+            <li><a href="{{ home_url }}#gmc"><span class="dot dot-gmc"></span>{{ t.gmc }}</a></li>
+            <li><a href="{{ home_url }}#crm"><span class="dot dot-crm"></span>{{ t.crm }}</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="{{ blog_url }}">{{ t.blog }}</a></li>
+        {%- if about %}<li><a class="nav-link" href="{{ about.url }}">{{ t.about }}</a></li>{% endif %}
+        <li><a class="nav-link" href="{{ contactp.url | default: home_url }}" data-contact>{{ t.contact }}</a></li>
+      </ul>
+      <a class="btn btn-gold nav-cta" href="{{ home_url }}#audit">{{ t.cta }}</a>
+    </nav>
+    <a class="lang-switch" href="{{ alt_url }}" hreflang="{{ olang }}" lang="{{ olang }}" aria-label="{{ t.lang_switch_label }}" data-lang-switch>{{ t.lang_switch }}</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{ t.menu }}"><span></span><span></span></button>
+  </div>
+</header>

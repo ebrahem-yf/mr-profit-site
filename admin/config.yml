@@ -1,0 +1,1318 @@
+# إعدادات لوحة التحكم (Sveltia CMS)
+backend:
+  name: github
+  repo: ebrahem-yf/mr-profit-site
+  branch: main
+  commit_messages:
+    create: إنشاء {{collection}} "{{slug}}"
+    update: تحديث {{collection}} "{{slug}}"
+    delete: حذف {{collection}} "{{slug}}"
+    uploadMedia: رفع "{{path}}"
+    deleteMedia: حذف "{{path}}"
+logo_url: /assets/img/favicon.svg
+site_url: https://mr-profit.net
+display_url: https://mr-profit.net
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+collections:
+- name: posts_ar
+  label: مقالات المدونة (عربي)
+  label_singular: مقال
+  folder: _posts/ar
+  create: true
+  slug: '{{year}}-{{month}}-{{day}}-{{fields.slug}}'
+  summary: '{{title}} ({{date}})'
+  sortable_fields:
+  - date
+  - title
+  fields:
+  - name: title
+    label: عنوان المقال
+    widget: string
+  - name: slug
+    label: رابط المقال (بالإنجليزية، كلمات بينها -)
+    widget: string
+    hint: 'مثال: merchant-center-suspension'
+    pattern:
+    - ^[a-z0-9-]+$
+    - أحرف إنجليزية صغيرة وأرقام و - فقط
+  - name: description
+    label: الوصف (Meta Description)
+    widget: text
+    hint: بين 120 و160 حرفاً. يظهر في نتائج Google.
+  - name: keywords
+    label: الكلمات المفتاحية
+    widget: string
+    required: false
+    hint: افصل بينها بفاصلة.
+  - name: seo_title
+    label: عنوان السيو (اختياري)
+    widget: string
+    required: false
+    hint: إن تركته فارغاً يُستخدم عنوان المقال.
+  - name: category_label
+    label: التصنيف
+    widget: string
+    required: false
+  - name: date
+    label: تاريخ النشر
+    widget: datetime
+    format: YYYY-MM-DD HH:mm:ss ZZ
+  - name: image
+    label: صورة المقال (1200×630)
+    widget: image
+    required: false
+  - name: image_alt
+    label: وصف الصورة (Alt)
+    widget: string
+    required: false
+  - name: ref
+    label: معرّف الربط مع الترجمة
+    widget: string
+    required: false
+    hint: ضع نفس المعرّف في المقال العربي والإنجليزي ليعمل زر تبديل اللغة بينهما.
+  - name: body
+    label: المحتوى
+    widget: markdown
+  editor:
+    preview: false
+- name: posts_en
+  label: Blog posts (English)
+  label_singular: Post
+  folder: _posts/en
+  create: true
+  slug: '{{year}}-{{month}}-{{day}}-{{fields.slug}}'
+  summary: '{{title}} ({{date}})'
+  sortable_fields:
+  - date
+  - title
+  fields:
+  - name: title
+    label: عنوان المقال
+    widget: string
+  - name: slug
+    label: رابط المقال (بالإنجليزية، كلمات بينها -)
+    widget: string
+    hint: 'مثال: merchant-center-suspension'
+    pattern:
+    - ^[a-z0-9-]+$
+    - أحرف إنجليزية صغيرة وأرقام و - فقط
+  - name: description
+    label: الوصف (Meta Description)
+    widget: text
+    hint: بين 120 و160 حرفاً. يظهر في نتائج Google.
+  - name: keywords
+    label: الكلمات المفتاحية
+    widget: string
+    required: false
+    hint: افصل بينها بفاصلة.
+  - name: seo_title
+    label: عنوان السيو (اختياري)
+    widget: string
+    required: false
+    hint: إن تركته فارغاً يُستخدم عنوان المقال.
+  - name: category_label
+    label: التصنيف
+    widget: string
+    required: false
+  - name: date
+    label: تاريخ النشر
+    widget: datetime
+    format: YYYY-MM-DD HH:mm:ss ZZ
+  - name: image
+    label: صورة المقال (1200×630)
+    widget: image
+    required: false
+  - name: image_alt
+    label: وصف الصورة (Alt)
+    widget: string
+    required: false
+  - name: ref
+    label: معرّف الربط مع الترجمة
+    widget: string
+    required: false
+    hint: ضع نفس المعرّف في المقال العربي والإنجليزي ليعمل زر تبديل اللغة بينهما.
+  - name: body
+    label: المحتوى
+    widget: markdown
+  editor:
+    preview: false
+- name: pages_ar
+  label: الصفحات والسياسات (عربي)
+  label_singular: صفحة
+  folder: pages/ar
+  create: true
+  slug: '{{fields.ref}}'
+  identifier_field: title
+  fields:
+  - name: title
+    label: عنوان الصفحة
+    widget: string
+  - name: ref
+    label: المعرّف (بالإنجليزية)
+    widget: string
+    hint: 'اسم الملف، ونفس المعرّف في النسخة العربية والإنجليزية يربطهما بزر تبديل اللغة. مثال: shipping'
+    pattern:
+    - ^[a-z0-9-]+$
+    - أحرف إنجليزية صغيرة وأرقام و - فقط
+  - name: nav_title
+    label: الاسم في الفوتر
+    widget: string
+    required: false
+  - name: permalink
+    label: الرابط
+    widget: string
+    hint: 'مثال: /shipping-policy/'
+    pattern:
+    - ^/[a-z0-9/-]*/$
+    - يبدأ وينتهي بـ / وأحرف إنجليزية صغيرة
+  - name: description
+    label: الوصف (Meta Description)
+    widget: text
+  - name: keywords
+    label: الكلمات المفتاحية
+    widget: string
+    required: false
+  - name: seo_title
+    label: عنوان السيو (اختياري)
+    widget: string
+    required: false
+  - name: intro
+    label: سطر تعريفي تحت العنوان
+    widget: text
+    required: false
+  - name: in_footer
+    label: إظهار في الفوتر
+    widget: boolean
+    default: true
+  - name: order
+    label: الترتيب في الفوتر
+    widget: number
+    value_type: int
+    default: 9
+  - name: updated
+    label: تاريخ آخر تحديث
+    widget: datetime
+    format: YYYY-MM-DD
+    time_format: false
+    required: false
+  - name: noindex
+    label: إخفاء من Google (noindex)
+    widget: boolean
+    default: false
+  - name: body
+    label: المحتوى
+    widget: markdown
+  editor:
+    preview: false
+- name: pages_en
+  label: Pages & policies (English)
+  label_singular: Page
+  folder: pages/en
+  create: true
+  slug: '{{fields.ref}}'
+  identifier_field: title
+  fields:
+  - name: title
+    label: عنوان الصفحة
+    widget: string
+  - name: ref
+    label: المعرّف (بالإنجليزية)
+    widget: string
+    hint: 'اسم الملف، ونفس المعرّف في النسخة العربية والإنجليزية يربطهما بزر تبديل اللغة. مثال: shipping'
+    pattern:
+    - ^[a-z0-9-]+$
+    - أحرف إنجليزية صغيرة وأرقام و - فقط
+  - name: nav_title
+    label: الاسم في الفوتر
+    widget: string
+    required: false
+  - name: permalink
+    label: الرابط
+    widget: string
+    hint: 'مثال: /en/shipping-policy/'
+    pattern:
+    - ^/[a-z0-9/-]*/$
+    - يبدأ وينتهي بـ / وأحرف إنجليزية صغيرة
+  - name: description
+    label: الوصف (Meta Description)
+    widget: text
+  - name: keywords
+    label: الكلمات المفتاحية
+    widget: string
+    required: false
+  - name: seo_title
+    label: عنوان السيو (اختياري)
+    widget: string
+    required: false
+  - name: intro
+    label: سطر تعريفي تحت العنوان
+    widget: text
+    required: false
+  - name: in_footer
+    label: إظهار في الفوتر
+    widget: boolean
+    default: true
+  - name: order
+    label: الترتيب في الفوتر
+    widget: number
+    value_type: int
+    default: 9
+  - name: updated
+    label: تاريخ آخر تحديث
+    widget: datetime
+    format: YYYY-MM-DD
+    time_format: false
+    required: false
+  - name: noindex
+    label: إخفاء من Google (noindex)
+    widget: boolean
+    default: false
+  - name: body
+    label: المحتوى
+    widget: markdown
+  editor:
+    preview: false
+- name: settings
+  label: الإعدادات والسيو ونصوص الرئيسية
+  editor:
+    preview: false
+  files:
+  - name: general
+    label: الإعدادات العامة والسيو للصفحة الرئيسية
+    file: _data/settings.yml
+    fields:
+    - name: brand
+      label: اسم العلامة
+      widget: string
+    - name: legal_name_ar
+      label: اسم الشركة (عربي)
+      widget: string
+    - name: legal_name_en
+      label: اسم الشركة (إنجليزي)
+      widget: string
+    - name: phone
+      label: رقم الهاتف
+      widget: string
+    - name: whatsapp
+      label: رقم واتساب (بدون + أو مسافات)
+      widget: string
+    - name: instagram
+      label: رابط إنستغرام
+      widget: string
+    - name: formsubmit_id
+      label: معرّف FormSubmit العشوائي
+      widget: string
+      required: false
+    - name: hours_ar
+      label: أوقات العمل (عربي)
+      widget: string
+    - name: hours_en
+      label: أوقات العمل (إنجليزي)
+      widget: string
+    - name: stats
+      label: الأرقام
+      widget: object
+      collapsed: true
+      fields:
+      - name: stores
+        label: عدد المتاجر (Merchant Center)
+        widget: number
+        value_type: int
+      - name: years
+        label: سنوات الخبرة
+        widget: number
+        value_type: int
+      - name: merchants
+        label: عدد التجار (Google Ads)
+        widget: number
+        value_type: int
+      - name: budget_k
+        label: الميزانية الشهرية المدارة (بالألف دولار)
+        widget: number
+        value_type: int
+      - name: profit_k
+        label: الأرباح الشهرية (بالألف دولار)
+        widget: number
+        value_type: int
+    - name: seo
+      label: السيو
+      widget: object
+      collapsed: true
+      fields:
+      - name: ar
+        label: العربية
+        widget: object
+        collapsed: true
+        fields:
+        - name: title
+          label: العنوان
+          widget: string
+        - name: description
+          label: الوصف (Meta Description)
+          widget: text
+        - name: keywords
+          label: الكلمات المفتاحية
+          widget: text
+      - name: en
+        label: English
+        widget: object
+        collapsed: true
+        fields:
+        - name: title
+          label: العنوان
+          widget: string
+        - name: description
+          label: الوصف (Meta Description)
+          widget: text
+        - name: keywords
+          label: الكلمات المفتاحية
+          widget: text
+  - name: home
+    label: نصوص الصفحة الرئيسية
+    file: _data/home.yml
+    fields:
+    - name: ar
+      label: العربية
+      widget: object
+      collapsed: true
+      fields:
+      - name: hero
+        label: الواجهة الأولى (الهيرو)
+        widget: object
+        collapsed: true
+        fields:
+        - name: for
+          label: for
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: cta
+          label: نص الزر
+          widget: string
+        - name: note
+          label: ملاحظة تحت الزر
+          widget: string
+        - name: wa
+          label: wa
+          widget: string
+        - name: panel_title
+          label: panel_title
+          widget: string
+        - name: panel_caption
+          label: panel_caption
+          widget: string
+        - name: pin1
+          label: pin1
+          widget: string
+        - name: pin2
+          label: pin2
+          widget: string
+        - name: pin3
+          label: pin3
+          widget: string
+      - name: stats
+        label: الأرقام
+        widget: object
+        collapsed: true
+        fields:
+        - name: stores
+          label: عدد المتاجر (Merchant Center)
+          widget: string
+        - name: years
+          label: سنوات الخبرة
+          widget: string
+        - name: merchants
+          label: عدد التجار (Google Ads)
+          widget: string
+        - name: team
+          label: team
+          widget: string
+        - name: team_text
+          label: team_text
+          widget: string
+      - name: services_title
+        label: services_title
+        widget: string
+      - name: services_lead
+        label: services_lead
+        widget: text
+      - name: seo
+        label: السيو
+        widget: object
+        collapsed: true
+        fields:
+        - name: name
+          label: الاسم
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: pain
+          label: pain
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: points
+          label: النقاط
+          widget: list
+          collapsed: true
+          fields:
+          - name: t
+            label: العنوان
+            widget: string
+          - name: d
+            label: الوصف
+            widget: text
+        - name: chart_title
+          label: chart_title
+          widget: string
+        - name: chart_clicks
+          label: chart_clicks
+          widget: string
+        - name: chart_impr
+          label: chart_impr
+          widget: string
+        - name: chart_note
+          label: chart_note
+          widget: string
+        - name: m1
+          label: m1
+          widget: string
+        - name: m2
+          label: m2
+          widget: string
+        - name: m3
+          label: m3
+          widget: string
+      - name: gmc
+        label: Merchant Center
+        widget: object
+        collapsed: true
+        fields:
+        - name: name
+          label: الاسم
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: pain
+          label: pain
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: points
+          label: النقاط
+          widget: list
+        - name: proof
+          label: proof
+          widget: string
+        - name: offer
+          label: offer
+          widget: string
+        - name: st_before
+          label: st_before
+          widget: string
+        - name: st_after
+          label: st_after
+          widget: string
+        - name: st_label
+          label: st_label
+          widget: string
+        - name: st_products
+          label: st_products
+          widget: string
+      - name: ads
+        label: إعلانات Google
+        widget: object
+        collapsed: true
+        fields:
+        - name: name
+          label: الاسم
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: pain
+          label: pain
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: budget
+          label: budget
+          widget: string
+        - name: profit
+          label: profit
+          widget: string
+        - name: merchants
+          label: عدد التجار (Google Ads)
+          widget: string
+        - name: types
+          label: أنواع الحملات
+          widget: list
+      - name: crm
+        label: أنظمة CRM
+        widget: object
+        collapsed: true
+        fields:
+        - name: name
+          label: الاسم
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: pain
+          label: pain
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: j_start
+          label: j_start
+          widget: string
+        - name: j_d3
+          label: j_d3
+          widget: string
+        - name: j_d14
+          label: j_d14
+          widget: string
+        - name: j_q
+          label: j_q
+          widget: string
+        - name: j_yes
+          label: j_yes
+          widget: string
+        - name: j_no
+          label: j_no
+          widget: string
+        - name: j_yes_a
+          label: j_yes_a
+          widget: string
+        - name: j_no_a
+          label: j_no_a
+          widget: string
+        - name: j_d45
+          label: j_d45
+          widget: string
+        - name: j_vip
+          label: j_vip
+          widget: string
+        - name: channels
+          label: channels
+          widget: string
+      - name: process_title
+        label: process_title
+        widget: string
+      - name: process
+        label: خطوات العمل
+        widget: list
+        collapsed: true
+        fields:
+        - name: t
+          label: العنوان
+          widget: string
+        - name: d
+          label: الوصف
+          widget: string
+      - name: platforms_title
+        label: platforms_title
+        widget: string
+      - name: faq_title
+        label: faq_title
+        widget: string
+      - name: faq
+        label: الأسئلة المتكررة
+        widget: list
+        collapsed: true
+        fields:
+        - name: q
+          label: السؤال
+          widget: string
+        - name: a
+          label: الجواب
+          widget: text
+      - name: form
+        label: نموذج التدقيق
+        widget: object
+        collapsed: true
+        fields:
+        - name: title
+          label: العنوان
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: string
+        - name: includes
+          label: ما يشمله التدقيق
+          widget: list
+        - name: name
+          label: الاسم
+          widget: string
+        - name: email
+          label: email
+          widget: string
+        - name: whatsapp
+          label: رقم واتساب (بدون + أو مسافات)
+          widget: string
+        - name: whatsapp_ph
+          label: whatsapp_ph
+          widget: string
+        - name: site
+          label: site
+          widget: string
+        - name: site_ph
+          label: site_ph
+          widget: string
+        - name: problem
+          label: problem
+          widget: string
+        - name: submit
+          label: submit
+          widget: string
+        - name: sending
+          label: sending
+          widget: string
+        - name: note
+          label: ملاحظة تحت الزر
+          widget: string
+        - name: ok_title
+          label: ok_title
+          widget: string
+        - name: ok_text
+          label: ok_text
+          widget: string
+        - name: err
+          label: err
+          widget: text
+        - name: wait
+          label: wait
+          widget: string
+        - name: v_required
+          label: v_required
+          widget: string
+        - name: v_email
+          label: v_email
+          widget: string
+        - name: v_phone
+          label: v_phone
+          widget: string
+        - name: v_url
+          label: v_url
+          widget: string
+        - name: v_short
+          label: v_short
+          widget: string
+    - name: en
+      label: English
+      widget: object
+      collapsed: true
+      fields:
+      - name: hero
+        label: الواجهة الأولى (الهيرو)
+        widget: object
+        collapsed: true
+        fields:
+        - name: for
+          label: for
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: cta
+          label: نص الزر
+          widget: string
+        - name: note
+          label: ملاحظة تحت الزر
+          widget: string
+        - name: wa
+          label: wa
+          widget: string
+        - name: panel_title
+          label: panel_title
+          widget: string
+        - name: panel_caption
+          label: panel_caption
+          widget: string
+        - name: pin1
+          label: pin1
+          widget: string
+        - name: pin2
+          label: pin2
+          widget: string
+        - name: pin3
+          label: pin3
+          widget: string
+      - name: stats
+        label: الأرقام
+        widget: object
+        collapsed: true
+        fields:
+        - name: stores
+          label: عدد المتاجر (Merchant Center)
+          widget: string
+        - name: years
+          label: سنوات الخبرة
+          widget: string
+        - name: merchants
+          label: عدد التجار (Google Ads)
+          widget: string
+        - name: team
+          label: team
+          widget: string
+        - name: team_text
+          label: team_text
+          widget: string
+      - name: services_title
+        label: services_title
+        widget: string
+      - name: services_lead
+        label: services_lead
+        widget: text
+      - name: seo
+        label: السيو
+        widget: object
+        collapsed: true
+        fields:
+        - name: name
+          label: الاسم
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: pain
+          label: pain
+          widget: text
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: points
+          label: النقاط
+          widget: list
+          collapsed: true
+          fields:
+          - name: t
+            label: العنوان
+            widget: string
+          - name: d
+            label: الوصف
+            widget: text
+        - name: chart_title
+          label: chart_title
+          widget: string
+        - name: chart_clicks
+          label: chart_clicks
+          widget: string
+        - name: chart_impr
+          label: chart_impr
+          widget: string
+        - name: chart_note
+          label: chart_note
+          widget: string
+        - name: m1
+          label: m1
+          widget: string
+        - name: m2
+          label: m2
+          widget: string
+        - name: m3
+          label: m3
+          widget: string
+      - name: gmc
+        label: Merchant Center
+        widget: object
+        collapsed: true
+        fields:
+        - name: name
+          label: الاسم
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: pain
+          label: pain
+          widget: text
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: points
+          label: النقاط
+          widget: list
+        - name: proof
+          label: proof
+          widget: string
+        - name: offer
+          label: offer
+          widget: string
+        - name: st_before
+          label: st_before
+          widget: string
+        - name: st_after
+          label: st_after
+          widget: string
+        - name: st_label
+          label: st_label
+          widget: string
+        - name: st_products
+          label: st_products
+          widget: string
+      - name: ads
+        label: إعلانات Google
+        widget: object
+        collapsed: true
+        fields:
+        - name: name
+          label: الاسم
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: pain
+          label: pain
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: budget
+          label: budget
+          widget: string
+        - name: profit
+          label: profit
+          widget: string
+        - name: merchants
+          label: عدد التجار (Google Ads)
+          widget: string
+        - name: types
+          label: أنواع الحملات
+          widget: list
+      - name: crm
+        label: أنظمة CRM
+        widget: object
+        collapsed: true
+        fields:
+        - name: name
+          label: الاسم
+          widget: string
+        - name: title
+          label: العنوان
+          widget: string
+        - name: pain
+          label: pain
+          widget: text
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: j_start
+          label: j_start
+          widget: string
+        - name: j_d3
+          label: j_d3
+          widget: string
+        - name: j_d14
+          label: j_d14
+          widget: string
+        - name: j_q
+          label: j_q
+          widget: string
+        - name: j_yes
+          label: j_yes
+          widget: string
+        - name: j_no
+          label: j_no
+          widget: string
+        - name: j_yes_a
+          label: j_yes_a
+          widget: string
+        - name: j_no_a
+          label: j_no_a
+          widget: string
+        - name: j_d45
+          label: j_d45
+          widget: string
+        - name: j_vip
+          label: j_vip
+          widget: string
+        - name: channels
+          label: channels
+          widget: string
+      - name: process_title
+        label: process_title
+        widget: string
+      - name: process
+        label: خطوات العمل
+        widget: list
+        collapsed: true
+        fields:
+        - name: t
+          label: العنوان
+          widget: string
+        - name: d
+          label: الوصف
+          widget: string
+      - name: platforms_title
+        label: platforms_title
+        widget: string
+      - name: faq_title
+        label: faq_title
+        widget: string
+      - name: faq
+        label: الأسئلة المتكررة
+        widget: list
+        collapsed: true
+        fields:
+        - name: q
+          label: السؤال
+          widget: string
+        - name: a
+          label: الجواب
+          widget: text
+      - name: form
+        label: نموذج التدقيق
+        widget: object
+        collapsed: true
+        fields:
+        - name: title
+          label: العنوان
+          widget: string
+        - name: lead
+          label: الوصف
+          widget: text
+        - name: includes
+          label: ما يشمله التدقيق
+          widget: list
+        - name: name
+          label: الاسم
+          widget: string
+        - name: email
+          label: email
+          widget: string
+        - name: whatsapp
+          label: رقم واتساب (بدون + أو مسافات)
+          widget: string
+        - name: whatsapp_ph
+          label: whatsapp_ph
+          widget: string
+        - name: site
+          label: site
+          widget: string
+        - name: site_ph
+          label: site_ph
+          widget: string
+        - name: problem
+          label: problem
+          widget: string
+        - name: submit
+          label: submit
+          widget: string
+        - name: sending
+          label: sending
+          widget: string
+        - name: note
+          label: ملاحظة تحت الزر
+          widget: string
+        - name: ok_title
+          label: ok_title
+          widget: string
+        - name: ok_text
+          label: ok_text
+          widget: string
+        - name: err
+          label: err
+          widget: text
+        - name: wait
+          label: wait
+          widget: string
+        - name: v_required
+          label: v_required
+          widget: string
+        - name: v_email
+          label: v_email
+          widget: string
+        - name: v_phone
+          label: v_phone
+          widget: string
+        - name: v_url
+          label: v_url
+          widget: string
+        - name: v_short
+          label: v_short
+          widget: string
+  - name: platforms
+    label: شعارات المنصات
+    file: _data/platforms.yml
+    fields:
+    - name: items
+      label: المنصات
+      widget: list
+      collapsed: true
+      fields:
+      - name: name
+        label: الاسم
+        widget: string
+      - name: logo
+        label: الشعار
+        widget: image
+      - name: label
+        label: نص بجانب الشعار (اختياري)
+        widget: string
+        required: false
+  - name: ui
+    label: نصوص القوائم والأزرار
+    file: _data/ui.yml
+    fields:
+    - name: ar
+      label: العربية
+      widget: object
+      collapsed: true
+      fields:
+      - name: skip
+        label: skip
+        widget: string
+      - name: services
+        label: services
+        widget: string
+      - name: seo
+        label: السيو
+        widget: string
+      - name: ads
+        label: إعلانات Google
+        widget: string
+      - name: gmc
+        label: Merchant Center
+        widget: string
+      - name: crm
+        label: أنظمة CRM
+        widget: string
+      - name: blog
+        label: blog
+        widget: string
+      - name: about
+        label: about
+        widget: string
+      - name: contact
+        label: contact
+        widget: string
+      - name: cta
+        label: نص الزر
+        widget: string
+      - name: menu
+        label: menu
+        widget: string
+      - name: close
+        label: close
+        widget: string
+      - name: lang_switch
+        label: lang_switch
+        widget: string
+      - name: lang_switch_label
+        label: lang_switch_label
+        widget: string
+      - name: footer_line
+        label: footer_line
+        widget: string
+      - name: footer_pages
+        label: footer_pages
+        widget: string
+      - name: footer_services
+        label: footer_services
+        widget: string
+      - name: footer_reach
+        label: footer_reach
+        widget: string
+      - name: rights
+        label: rights
+        widget: string
+      - name: whatsapp_label
+        label: whatsapp_label
+        widget: string
+      - name: instagram_label
+        label: instagram_label
+        widget: string
+      - name: contact_title
+        label: contact_title
+        widget: string
+      - name: contact_intro
+        label: contact_intro
+        widget: string
+      - name: phone
+        label: رقم الهاتف
+        widget: string
+      - name: hours
+        label: hours
+        widget: string
+      - name: whatsapp
+        label: رقم واتساب (بدون + أو مسافات)
+        widget: string
+      - name: instagram
+        label: رابط إنستغرام
+        widget: string
+      - name: read_more
+        label: read_more
+        widget: string
+      - name: blog_title
+        label: blog_title
+        widget: string
+      - name: blog_intro
+        label: blog_intro
+        widget: text
+      - name: minutes
+        label: minutes
+        widget: string
+      - name: updated
+        label: updated
+        widget: string
+      - name: back_blog
+        label: back_blog
+        widget: string
+      - name: post_cta_title
+        label: post_cta_title
+        widget: string
+      - name: post_cta_text
+        label: post_cta_text
+        widget: string
+      - name: no_posts
+        label: no_posts
+        widget: string
+      - name: home
+        label: home
+        widget: string
+      - name: notfound_title
+        label: notfound_title
+        widget: string
+      - name: notfound_text
+        label: notfound_text
+        widget: string
+    - name: en
+      label: English
+      widget: object
+      collapsed: true
+      fields:
+      - name: skip
+        label: skip
+        widget: string
+      - name: services
+        label: services
+        widget: string
+      - name: seo
+        label: السيو
+        widget: string
+      - name: ads
+        label: إعلانات Google
+        widget: string
+      - name: gmc
+        label: Merchant Center
+        widget: string
+      - name: crm
+        label: أنظمة CRM
+        widget: string
+      - name: blog
+        label: blog
+        widget: string
+      - name: about
+        label: about
+        widget: string
+      - name: contact
+        label: contact
+        widget: string
+      - name: cta
+        label: نص الزر
+        widget: string
+      - name: menu
+        label: menu
+        widget: string
+      - name: close
+        label: close
+        widget: string
+      - name: lang_switch
+        label: lang_switch
+        widget: string
+      - name: lang_switch_label
+        label: lang_switch_label
+        widget: string
+      - name: footer_line
+        label: footer_line
+        widget: string
+      - name: footer_pages
+        label: footer_pages
+        widget: string
+      - name: footer_services
+        label: footer_services
+        widget: string
+      - name: footer_reach
+        label: footer_reach
+        widget: string
+      - name: rights
+        label: rights
+        widget: string
+      - name: whatsapp_label
+        label: whatsapp_label
+        widget: string
+      - name: instagram_label
+        label: instagram_label
+        widget: string
+      - name: contact_title
+        label: contact_title
+        widget: string
+      - name: contact_intro
+        label: contact_intro
+        widget: string
+      - name: phone
+        label: رقم الهاتف
+        widget: string
+      - name: hours
+        label: hours
+        widget: string
+      - name: whatsapp
+        label: رقم واتساب (بدون + أو مسافات)
+        widget: string
+      - name: instagram
+        label: رابط إنستغرام
+        widget: string
+      - name: read_more
+        label: read_more
+        widget: string
+      - name: blog_title
+        label: blog_title
+        widget: string
+      - name: blog_intro
+        label: blog_intro
+        widget: text
+      - name: minutes
+        label: minutes
+        widget: string
+      - name: updated
+        label: updated
+        widget: string
+      - name: back_blog
+        label: back_blog
+        widget: string
+      - name: post_cta_title
+        label: post_cta_title
+        widget: string
+      - name: post_cta_text
+        label: post_cta_text
+        widget: text
+      - name: no_posts
+        label: no_posts
+        widget: string
+      - name: home
+        label: home
+        widget: string
+      - name: notfound_title
+        label: notfound_title
+        widget: string
+      - name: notfound_text
+        label: notfound_text
+        widget: string

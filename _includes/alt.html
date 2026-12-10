@@ -1,0 +1,12 @@
+{%- assign lang = page.lang | default: 'ar' -%}
+{%- if lang == 'en' -%}{%- assign olang = 'ar' -%}{%- assign home_url = '/en/' -%}{%- assign ohome = '/' -%}{%- else -%}{%- assign olang = 'en' -%}{%- assign home_url = '/' -%}{%- assign ohome = '/en/' -%}{%- endif -%}
+{%- assign alt_url = nil -%}
+{%- if page.ref -%}
+  {%- assign alts = site.pages | where: "ref", page.ref | where: "lang", olang -%}
+  {%- if alts.size == 0 -%}{%- assign alts = site.posts | where: "ref", page.ref | where: "lang", olang -%}{%- endif -%}
+  {%- if alts.size > 0 -%}{%- assign alt_url = alts.first.url -%}{%- endif -%}
+{%- endif -%}
+{%- assign has_alt = true -%}
+{%- unless alt_url -%}{%- assign alt_url = ohome -%}{%- assign has_alt = false -%}{%- endunless -%}
+{%- assign t = site.data.ui[lang] -%}
+{%- assign s = site.data.settings -%}

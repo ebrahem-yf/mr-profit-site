@@ -1,0 +1,29 @@
+# إعدادات الموقع الأساسية. أغلب ما تحتاج تعديله موجود في لوحة التحكم (/admin)
+title: Mr Profit
+url: "https://mr-profit.net"
+baseurl: ""
+timezone: Asia/Riyadh
+markdown: kramdown
+permalink: /blog/:title/
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+feed:
+  path: feed.xml
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+defaults:
+  - scope: { path: "_posts/ar", type: posts }
+    values: { layout: post, lang: ar, permalink: "/blog/:title/" }
+  - scope: { path: "_posts/en", type: posts }
+    values: { layout: post, lang: en, permalink: "/en/blog/:title/" }
+  - scope: { path: "pages/ar" }
+    values: { layout: page, lang: ar }
+  - scope: { path: "pages/en" }
+    values: { layout: page, lang: en }
+  - scope: { path: "" }
+    values: { lang: ar }

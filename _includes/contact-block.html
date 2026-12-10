@@ -1,0 +1,13 @@
+<div class="wrap narrow">
+  <div class="contact-card">
+    <dl class="cd-list">
+      <div><dt>{{ t.phone }}</dt><dd><a href="tel:{{ s.phone }}" dir="ltr">{{ s.phone }}</a></dd></div>
+      <div><dt>{{ t.hours }}</dt><dd>{% if lang == 'en' %}{{ s.hours_en }}{% else %}{{ s.hours_ar }}{% endif %}</dd></div>
+    </dl>
+    <div class="cd-actions">
+      <a class="btn btn-wa" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include ic-whatsapp.svg %}{{ t.whatsapp }}</a>
+      <a class="btn btn-ig" href="{{ s.instagram }}" target="_blank" rel="noopener noreferrer">{% include ic-instagram.svg %}{{ t.instagram }}</a>
+      <a class="btn btn-gold" href="{{ home_url }}#audit">{{ t.cta }}</a>
+    </div>
+  </div>
+</div>

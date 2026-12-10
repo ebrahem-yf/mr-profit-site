@@ -1,0 +1,264 @@
+/* Mr Profit — site script. No external dependencies, no innerHTML. */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+
+  function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* ---------- Navigation (delegated, survives language swaps) ---------- */
+  function closeSubs(except) {
+    $$('.has-sub.open').forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('open');
+      var b = $('.sub-toggle', li); if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  function closeNav() {
+    var nav = $('#site-nav'), bur = $('.burger');
+    if (nav) nav.classList.remove('open');
+    if (bur) bur.setAttribute('aria-expanded', 'false');
+  }
+
+  doc.addEventListener('click', function (e) {
+    var t = e.target;
+    var sub = t.closest('.sub-toggle');
+    if (sub) {
+      var li = sub.parentElement, open = !li.classList.contains('open');
+      closeSubs(li);
+      li.classList.toggle('open', open);
+      sub.setAttribute('aria-expanded', String(open));
+      return;
+    }
+    if (!t.closest('.has-sub')) closeSubs();
+
+    var bur = t.closest('.burger');
+    if (bur) {
+      var nav = $('#site-nav'), o = !nav.classList.contains('open');
+      nav.classList.toggle('open', o);
+      bur.setAttribute('aria-expanded', String(o));
+      return;
+    }
+    if (t.closest('#site-nav a')) { closeNav(); closeSubs(); }
+
+    var c = t.closest('[data-contact]');
+    if (c) {
+      var dlg = $('#contact-dialog');
+      if (dlg && typeof dlg.showModal === 'function') { e.preventDefault(); dlg.showModal(); }
+      return;
+    }
+    if (t.closest('[data-close]')) { var d = t.closest('dialog'); if (d) d.close(); return; }
+    if (t.matches && t.matches('dialog.contact-dialog')) { t.close(); return; }
+
+    var sw = t.closest('[data-lang-switch]');
+    if (sw && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      castLanguage(sw.getAttribute('href'));
+    }
+  });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSubs(); closeNav(); }
+  });
+
+  /* ---------- Counters & in-view effects ---------- */
+  function fmt(n, f) {
+    if (f === 'k') return n >= 1000 ? (Math.round(n / 100) / 10).toLocaleString('en-US') + 'K' : String(Math.round(n));
+    return Math.round(n).toLocaleString('en-US');
+  }
+  function count(el) {
+    var end = parseFloat(el.getAttribute('data-count')), f = el.getAttribute('data-format');
+    if (isNaN(end) || reduce) return;
+    var dur = 1600, t0 = performance.now();
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(end * e, f);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function observe(scope) {
+    if (!('IntersectionObserver' in window)) { $$('.gsc,.ads-board,.journey,.gmc-card', scope).forEach(function (x) { x.classList.add('in', 'on'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el);
+        if (el.hasAttribute('data-count')) count(el);
+        else if (el.classList.contains('gmc-card')) setTimeout(function () { el.classList.add('on'); }, 500);
+        else el.classList.add('in');
+      });
+    }, { threshold: 0.35 });
+    $$('[data-count],.gsc,.ads-board,.journey,.gmc-card', scope).forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- Audit form ---------- */
+  function initForm(scope) {
+    var form = $('#audit-form', scope);
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = '1';
+    var ds = form.dataset, alertEl = $('#form-alert', form), ok = $('#form-ok', scope);
+    var btn = $('button[type=submit]', form), label = btn.textContent;
+    var KEY = 'mrp_last_submit';
+
+    function setErr(input, msg) {
+      var p = doc.getElementById(input.id + '-err');
+      if (p) p.textContent = msg || '';
+      if (msg) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', input.id + '-err'); }
+      else input.removeAttribute('aria-invalid');
+    }
+    function check(input) {
+      var v = input.value.trim();
+      if (!v) return ds.vRequired;
+      if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return ds.vEmail;
+      if (input.type === 'tel' && !/^\+?[0-9 ]{8,19}$/.test(v)) return ds.vPhone;
+      if (input.type === 'url') {
+        try { var u = new URL(v); if (!/^https?:$/.test(u.protocol) || u.hostname.indexOf('.') < 0) return ds.vUrl; }
+        catch (_) { return ds.vUrl; }
+      }
+      if (input.minLength > 0 && v.length < input.minLength) return input.tagName === 'TEXTAREA' ? ds.vShort : ds.vRequired;
+      return '';
+    }
+    var fields = $$('input:not([name=_honey]),textarea', form);
+    fields.forEach(function (f) {
+      f.addEventListener('blur', function () { if (f.value) setErr(f, check(f)); });
+      f.addEventListener('input', function () { if (f.getAttribute('aria-invalid')) setErr(f, check(f)); });
+    });
+    var site = $('#f-site', form);
+    site.addEventListener('blur', function () {
+      var v = site.value.trim();
+      if (v && !/^https?:\/\//i.test(v)) { site.value = 'https://' + v; setErr(site, check(site)); }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      alertEl.textContent = '';
+      var first = null;
+      fields.forEach(function (f) { var m = check(f); setErr(f, m); if (m && !first) first = f; });
+      if (first) { first.focus(); return; }
+
+      var hp = form.elements._honey;
+      if (hp && hp.value) { showOk(); return; } // bot: pretend success, send nothing
+
+      var last = parseInt(sessionStorage.getItem(KEY) || '0', 10);
+      if (Date.now() - last < 60000) { alertEl.textContent = ds.wait; return; }
+
+      var endpoint = ds.endpoint;
+      if (!endpoint || !/^https:\/\/formsubmit\.co\/ajax\/[A-Za-z0-9@._-]+$/.test(endpoint)) { alertEl.textContent = ds.err; return; }
+
+      var payload = {
+        name: form.elements.name.value.trim().slice(0, 80),
+        email: form.elements.email.value.trim().slice(0, 120),
+        whatsapp: form.elements.whatsapp.value.trim().slice(0, 20),
+        website: form.elements.website.value.trim().slice(0, 200),
+        problem: form.elements.problem.value.trim().slice(0, 1200),
+        language: root.lang,
+        _subject: 'طلب تدقيق مجاني | mr-profit.net',
+        _template: 'table',
+        _captcha: 'false',
+        _honey: ''
+      };
+      btn.disabled = true; btn.textContent = ds.sending;
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || j.success === false || j.success === 'false') throw new Error('send');
+        });
+      }).then(function () {
+        sessionStorage.setItem(KEY, String(Date.now()));
+        showOk();
+      }).catch(function () {
+        alertEl.textContent = ds.err;
+        btn.disabled = false; btn.textContent = label;
+      }).finally(function () { if (timer) clearTimeout(timer); });
+    });
+
+    function showOk() {
+      form.hidden = true;
+      if (ok) { ok.hidden = false; ok.focus(); }
+    }
+  }
+
+  /* ---------- Magic language switch ---------- */
+  function textEls(scope, onlyVisible) {
+    var out = [], vh = window.innerHeight;
+    var walker = doc.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }
+    });
+    var seen = new Set(), n;
+    while ((n = walker.nextNode()) && out.length < 260) {
+      var el = n.parentElement;
+      if (!el || seen.has(el) || el.closest('dialog,script,style,.marquee,.sr-only,.skip')) continue;
+      seen.add(el);
+      if (onlyVisible) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -40 || r.top > vh + 40 || r.width === 0) continue;
+      }
+      out.push(el);
+    }
+    return out;
+  }
+  function stagger(els, cls) {
+    els.forEach(function (el) {
+      el.style.setProperty('--d', Math.round(Math.random() * 320) + 'ms');
+      el.classList.add(cls);
+    });
+  }
+  var casting = false;
+  function castLanguage(url) {
+    if (casting) return;
+    if (reduce || !window.fetch || !window.DOMParser) { location.href = url; return; }
+    casting = true;
+    var swap = $('#swap');
+    var fetched = fetch(url, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('nav'); return r.text();
+    });
+    stagger(textEls(swap, true), 'sw');
+    root.classList.add('casting');
+
+    Promise.all([fetched, wait(640)]).then(function (res) {
+      var next = new DOMParser().parseFromString(res[0], 'text/html');
+      var nswap = next.getElementById('swap');
+      if (!nswap) throw new Error('nav');
+      var keepScroll = $('.home-layout') && next.body.classList.contains('home-layout');
+      var ratio = keepScroll ? window.scrollY / Math.max(1, root.scrollHeight - window.innerHeight) : 0;
+
+      root.lang = next.documentElement.lang;
+      root.dir = next.documentElement.dir;
+      doc.title = next.title;
+      doc.body.className = next.body.className;
+      ['meta[name=description]', 'meta[name=keywords]', 'link[rel=canonical]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:url"]', 'meta[property="og:locale"]'].forEach(function (sel) {
+        var a = $(sel, doc.head), b = next.head.querySelector(sel);
+        if (a && b) a.replaceWith(doc.importNode(b, true));
+      });
+      var imported = doc.importNode(nswap, true);
+      swap.replaceWith(imported);
+      history.pushState({ mrp: 1 }, '', url);
+      window.scrollTo(0, keepScroll ? ratio * Math.max(0, root.scrollHeight - window.innerHeight) : 0);
+
+      init(imported);
+      var incoming = textEls(imported, true);
+      stagger(incoming, 'sw-in');
+      var live = $('#live'); if (live) live.textContent = root.lang === 'en' ? 'English' : 'العربية';
+      setTimeout(function () {
+        incoming.forEach(function (el) { el.classList.remove('sw-in'); el.style.removeProperty('--d'); });
+        root.classList.remove('casting');
+        casting = false;
+      }, 1200);
+    }).catch(function () { location.href = url; });
+  }
+  window.addEventListener('popstate', function () { location.reload(); });
+
+  /* ---------- Init ---------- */
+  function init(scope) {
+    observe(scope);
+    initForm(scope);
+  }
+  init(doc);
+})();

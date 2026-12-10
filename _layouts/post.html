@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- include alt.html -%}
+{%- if lang == 'en' -%}{%- assign blog_url = '/en/blog/' -%}{%- else -%}{%- assign blog_url = '/blog/' -%}{%- endif -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | plus: 1 -%}
+<article class="doc post">
+  <header class="doc-head">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="breadcrumb"><a href="{{ home_url }}">{{ t.home }}</a><span aria-hidden="true">/</span><a href="{{ blog_url }}">{{ t.blog }}</a></nav>
+      <h1 class="h1">{{ page.title }}</h1>
+      {%- if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+      <p class="doc-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time><span aria-hidden="true">·</span>{{ mins }} {{ t.minutes }}</p>
+    </div>
+  </header>
+  {%- if page.image %}
+  <div class="wrap narrow"><img class="post-cover" src="{{ page.image }}" alt="{{ page.image_alt | default: page.title }}" width="1200" height="630" decoding="async"></div>
+  {%- endif %}
+  <div class="wrap narrow prose">
+    {{ content }}
+  </div>
+  <aside class="wrap narrow">
+    <div class="post-cta">
+      <h2>{{ t.post_cta_title }}</h2>
+      <p>{{ t.post_cta_text }}</p>
+      <a class="btn btn-gold" href="{{ home_url }}#audit">{{ t.cta }}</a>
+    </div>
+    <p><a class="back" href="{{ blog_url }}">{{ t.back_blog }}</a></p>
+  </aside>
+</article>

@@ -1,0 +1,54 @@
+{%- assign fpages = site.pages | where: "lang", lang | where: "in_footer", true | sort: "order" -%}
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="logo logo-light" href="{{ home_url }}" aria-label="Mr Profit">MRP</a>
+      <p class="foot-line" lang="en" dir="ltr">{{ t.footer_line }}</p>
+    </div>
+    <nav class="foot-col" aria-label="{{ t.footer_pages }}">
+      <h2>{{ t.footer_pages }}</h2>
+      <ul>
+        {%- for p in fpages %}<li><a href="{{ p.url }}">{{ p.nav_title | default: p.title }}</a></li>{% endfor %}
+        <li><a href="{% if lang == 'en' %}/en/blog/{% else %}/blog/{% endif %}">{{ t.blog }}</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="{{ t.footer_services }}">
+      <h2>{{ t.footer_services }}</h2>
+      <ul>
+        <li><a href="{{ home_url }}#seo">{{ t.seo }}</a></li>
+        <li><a href="{{ home_url }}#ads">{{ t.ads }}</a></li>
+        <li><a href="{{ home_url }}#gmc">{{ t.gmc }}</a></li>
+        <li><a href="{{ home_url }}#crm">{{ t.crm }}</a></li>
+      </ul>
+    </nav>
+    <div class="foot-col">
+      <h2>{{ t.footer_reach }}</h2>
+      <ul>
+        <li><a href="tel:{{ s.phone }}" dir="ltr">{{ s.phone }}</a></li>
+        <li><a href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{{ t.whatsapp }}</a></li>
+        <li><a href="{{ s.instagram }}" target="_blank" rel="noopener noreferrer">{{ t.instagram }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>© {{ site.time | date: '%Y' }} {% if lang == 'en' %}{{ s.legal_name_en }}{% else %}{{ s.legal_name_ar }}{% endif %}. {{ t.rights }}.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.whatsapp_label }}">{% include ic-whatsapp.svg %}</a>
+
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="cd-title">
+  <div class="cd-inner">
+    <button class="cd-close" type="button" data-close aria-label="{{ t.close }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h2 id="cd-title">{{ t.contact_title }}</h2>
+    <p class="cd-intro">{{ t.contact_intro }}</p>
+    <dl class="cd-list">
+      <div><dt>{{ t.phone }}</dt><dd><a href="tel:{{ s.phone }}" dir="ltr">{{ s.phone }}</a></dd></div>
+      <div><dt>{{ t.hours }}</dt><dd>{% if lang == 'en' %}{{ s.hours_en }}{% else %}{{ s.hours_ar }}{% endif %}</dd></div>
+    </dl>
+    <div class="cd-actions">
+      <a class="btn btn-wa" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include ic-whatsapp.svg %}{{ t.whatsapp }}</a>
+      <a class="btn btn-ig" href="{{ s.instagram }}" target="_blank" rel="noopener noreferrer">{% include ic-instagram.svg %}{{ t.instagram }}</a>
+    </div>
+  </div>
+</dialog>

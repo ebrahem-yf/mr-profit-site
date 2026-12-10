@@ -1,0 +1,249 @@
+---
+layout: default
+---
+{%- include alt.html -%}
+{%- assign h = site.data.home[lang] -%}
+{%- assign st = s.stats -%}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-for">{{ h.hero.for }}</p>
+      <h1 id="hero-title" class="hero-title">{{ h.hero.title }}</h1>
+      <p class="hero-lead">{{ h.hero.lead }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold btn-lg" href="#audit">{{ h.hero.cta }}</a>
+        <a class="link-wa" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include ic-whatsapp.svg %}{{ h.hero.wa }}</a>
+      </div>
+      <p class="micro">{{ h.hero.note }}</p>
+    </div>
+    <figure class="ledger" aria-label="{{ h.hero.panel_caption }}">
+      <figcaption class="ledger-head"><span>{{ h.hero.panel_title }}</span><span class="ledger-note">{{ h.hero.panel_caption }}</span></figcaption>
+      <div class="ledger-plot">
+        <svg class="ledger-svg" viewBox="0 0 560 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g class="grid"><path d="M0 60H560M0 120H560M0 180H560M0 240H560"/></g>
+          <path class="ledger-area" d="M0.0,209.8 C8.5,210.6 33.9,209.8 50.9,214.4 C67.9,219.0 84.8,232.8 101.8,237.4 C118.8,242.0 135.7,248.1 152.7,242.0 C169.7,235.9 186.6,209.8 203.6,200.6 C220.6,191.4 237.5,194.5 254.5,186.8 C271.5,179.1 288.5,163.0 305.5,154.6 C322.5,146.2 339.4,141.6 356.4,136.2 C373.4,130.8 390.3,129.3 407.3,122.4 C424.3,115.5 441.2,104.0 458.2,94.8 C475.2,85.6 492.1,77.9 509.1,67.2 C526.1,56.5 551.5,36.5 560.0,30.4 L560,300 L0,300 Z" fill="url(#lg-fill)"/>
+          <path class="ledger-line" pathLength="1" d="M0.0,209.8 C8.5,210.6 33.9,209.8 50.9,214.4 C67.9,219.0 84.8,232.8 101.8,237.4 C118.8,242.0 135.7,248.1 152.7,242.0 C169.7,235.9 186.6,209.8 203.6,200.6 C220.6,191.4 237.5,194.5 254.5,186.8 C271.5,179.1 288.5,163.0 305.5,154.6 C322.5,146.2 339.4,141.6 356.4,136.2 C373.4,130.8 390.3,129.3 407.3,122.4 C424.3,115.5 441.2,104.0 458.2,94.8 C475.2,85.6 492.1,77.9 509.1,67.2 C526.1,56.5 551.5,36.5 560.0,30.4"/>
+        </svg>
+        <span class="pin pin-1"><i></i><b>{{ h.hero.pin1 }}</b></span>
+        <span class="pin pin-2"><i></i><b>{{ h.hero.pin2 }}</b></span>
+        <span class="pin pin-3"><i></i><b>{{ h.hero.pin3 }}</b></span>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap">
+    <ul class="proof" aria-label="{{ t.services }}">
+      <li><strong class="num"><span data-count="{{ st.stores }}">{{ st.stores }}</span>+</strong><span>{{ h.stats.stores }}</span></li>
+      <li><strong class="num"><span data-count="{{ st.years }}">{{ st.years }}</span></strong><span>{{ h.stats.years }}</span></li>
+      <li><strong class="num"><span data-count="{{ st.merchants }}">{{ st.merchants }}</span>+</strong><span>{{ h.stats.merchants }}</span></li>
+      <li><strong class="num num-word">{{ h.stats.team }}</strong><span>{{ h.stats.team_text }}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="services-intro" aria-labelledby="svc-title">
+  <div class="wrap narrow">
+    <h2 id="svc-title" class="h2">{{ h.services_title }}</h2>
+    <p class="lead">{{ h.services_lead }}</p>
+  </div>
+</section>
+
+<section class="svc svc-seo" id="seo" aria-labelledby="seo-title">
+  <div class="wrap svc-grid">
+    <div class="svc-copy">
+      <p class="svc-tag">{{ h.seo.name }}</p>
+      <h2 id="seo-title" class="h2">{{ h.seo.title }}</h2>
+      <p class="pain">{{ h.seo.pain }}</p>
+      <p>{{ h.seo.lead }}</p>
+      <dl class="layers">
+        {%- for p in h.seo.points %}
+        <div><dt>{{ p.t }}</dt><dd>{{ p.d }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </div>
+    <figure class="gsc" aria-label="{{ h.seo.chart_note }}">
+      <div class="gsc-tiles">
+        <div class="tile tile-clicks"><span>{{ h.seo.chart_clicks }}</span><strong data-count="18400" data-format="k">18.4K</strong></div>
+        <div class="tile tile-impr"><span>{{ h.seo.chart_impr }}</span><strong data-count="612000" data-format="k">612K</strong></div>
+        <div class="tile"><span>{{ h.seo.m2 }}</span><strong>3.0%</strong></div>
+        <div class="tile"><span>{{ h.seo.m1 }}</span><strong>7.2</strong></div>
+      </div>
+      <div class="gsc-plot">
+        <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+          <g class="grid"><path d="M0 55H600M0 110H600M0 165H600"/></g>
+          <path class="gsc-impr draw" pathLength="1" d="M0.0,131.8 C4.4,131.2 17.4,129.9 26.1,128.0 C34.8,126.1 43.5,120.7 52.2,120.5 C60.9,120.3 69.6,126.5 78.3,127.1 C87.0,127.6 95.6,126.0 104.3,123.8 C113.0,121.6 121.7,117.7 130.4,114.1 C139.1,110.5 147.8,106.8 156.5,102.4 C165.2,98.1 173.9,90.6 182.6,88.0 C191.3,85.4 200.0,87.6 208.7,86.8 C217.4,86.0 226.1,82.9 234.8,83.4 C243.5,83.9 252.2,89.7 260.9,89.8 C269.6,89.9 278.3,86.3 287.0,84.0 C295.7,81.7 304.3,78.5 313.0,76.2 C321.7,73.9 330.4,73.5 339.1,70.4 C347.8,67.3 356.5,60.9 365.2,57.6 C373.9,54.3 382.6,52.9 391.3,50.7 C400.0,48.5 408.7,44.0 417.4,44.2 C426.1,44.5 434.8,51.4 443.5,52.2 C452.2,53.0 460.9,50.6 469.6,49.2 C478.3,47.8 487.0,47.4 495.7,43.9 C504.4,40.4 513.0,32.9 521.7,28.5 C530.4,24.1 539.1,20.2 547.8,17.4 C556.5,14.6 565.2,12.9 573.9,11.7 C582.6,10.5 595.6,10.4 600.0,10.2"/>
+          <path class="gsc-clicks draw" pathLength="1" d="M0.0,180.5 C4.4,177.6 17.4,165.9 26.1,163.2 C34.8,160.5 43.5,163.3 52.2,164.1 C60.9,164.9 69.6,168.1 78.3,168.2 C87.0,168.3 95.6,167.1 104.3,164.8 C113.0,162.5 121.7,158.2 130.4,154.5 C139.1,150.8 147.8,145.5 156.5,142.4 C165.2,139.3 173.9,135.1 182.6,135.9 C191.3,136.7 200.0,146.3 208.7,147.3 C217.4,148.3 226.1,146.7 234.8,141.8 C243.5,136.9 252.2,122.9 260.9,118.0 C269.6,113.1 278.3,113.5 287.0,112.5 C295.7,111.5 304.3,111.0 313.0,112.3 C321.7,113.6 330.4,120.8 339.1,120.6 C347.8,120.3 356.5,114.4 365.2,110.8 C373.9,107.2 382.6,102.8 391.3,98.7 C400.0,94.6 408.7,87.6 417.4,85.9 C426.1,84.2 434.8,87.0 443.5,88.5 C452.2,90.0 460.9,96.1 469.6,95.1 C478.3,94.1 487.0,87.2 495.7,82.4 C504.4,77.7 513.0,69.2 521.7,66.6 C530.4,64.0 539.1,66.8 547.8,66.7 C556.5,66.6 565.2,65.6 573.9,66.0 C582.6,66.4 595.6,68.5 600.0,69.0"/>
+        </svg>
+      </div>
+      <figcaption class="fig-note">{{ h.seo.chart_note }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="svc svc-ads" id="ads" aria-labelledby="ads-title">
+  <div class="wrap svc-grid">
+    <div class="svc-copy">
+      <p class="svc-tag">{{ h.ads.name }}</p>
+      <h2 id="ads-title" class="h2">{{ h.ads.title }}</h2>
+      <p class="pain">{{ h.ads.pain }}</p>
+      <p>{{ h.ads.lead }}</p>
+      <ul class="chips" aria-label="{{ h.ads.name }}">
+        {%- for c in h.ads.types %}<li lang="en">{{ c }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="ads-board">
+      <div class="ab-row">
+        <strong class="num" dir="ltr">$<span data-count="{{ st.budget_k }}">{{ st.budget_k }}</span>K+</strong>
+        <span>{{ h.ads.budget }}</span>
+        <i class="mbar mbar-budget" aria-hidden="true"></i>
+      </div>
+      <div class="ab-row">
+        <strong class="num" dir="ltr">$<span data-count="{{ st.profit_k }}">{{ st.profit_k }}</span>K+</strong>
+        <span>{{ h.ads.profit }}</span>
+        <i class="mbar mbar-profit" aria-hidden="true"></i>
+      </div>
+      <div class="ab-row ab-small">
+        <strong class="num"><span data-count="{{ st.merchants }}">{{ st.merchants }}</span>+</strong>
+        <span>{{ h.ads.merchants }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc svc-gmc" id="gmc" aria-labelledby="gmc-title">
+  <div class="wrap svc-grid">
+    <div class="svc-copy">
+      <p class="svc-tag">{{ h.gmc.name }}</p>
+      <h2 id="gmc-title" class="h2">{{ h.gmc.title }}</h2>
+      <p class="pain">{{ h.gmc.pain }}</p>
+      <p>{{ h.gmc.lead }}</p>
+      <ul class="checks">
+        {%- for p in h.gmc.points %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+      <a class="btn btn-navy" href="#audit" data-topic="gmc">{{ h.gmc.offer }}</a>
+    </div>
+    <div class="gmc-card" aria-hidden="true">
+      <div class="gc-head"><span>{{ h.gmc.st_label }}</span><span class="status"><b class="st-off">{{ h.gmc.st_before }}</b><b class="st-on">{{ h.gmc.st_after }}</b></span></div>
+      <div class="gc-meter"><i></i></div>
+      <p class="gc-count"><strong class="num" data-count="1248">1248</strong> {{ h.gmc.st_products }}</p>
+      <div class="gc-proof"><strong class="num"><span data-count="{{ st.stores }}">{{ st.stores }}</span>+</strong><span>{{ h.gmc.proof }}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="svc svc-crm" id="crm" aria-labelledby="crm-title">
+  <div class="wrap crm-grid">
+    <div class="svc-copy crm-copy">
+      <p class="svc-tag">{{ h.crm.name }}</p>
+      <h2 id="crm-title" class="h2">{{ h.crm.title }}</h2>
+      <p class="pain">{{ h.crm.pain }}</p>
+      <p>{{ h.crm.lead }}</p>
+      <p class="crm-channels">{{ h.crm.channels }}</p>
+    </div>
+    <ol class="journey" aria-label="{{ h.crm.name }}">
+      <li class="jn jn-start"><span>{{ h.crm.j_start }}</span></li>
+      <li class="jn"><span>{{ h.crm.j_d3 }}</span></li>
+      <li class="jn"><span>{{ h.crm.j_d14 }}</span></li>
+      <li class="jn jn-q"><span>{{ h.crm.j_q }}</span>
+        <ul class="branch">
+          <li class="br-yes"><em>{{ h.crm.j_yes }}</em><span>{{ h.crm.j_yes_a }}</span></li>
+          <li class="br-no"><em>{{ h.crm.j_no }}</em><span>{{ h.crm.j_no_a }}</span></li>
+        </ul>
+      </li>
+      <li class="jn"><span>{{ h.crm.j_d45 }}</span></li>
+      <li class="jn jn-end"><span>{{ h.crm.j_vip }}</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="process" aria-labelledby="proc-title">
+  <div class="wrap">
+    <h2 id="proc-title" class="h2">{{ h.process_title }}</h2>
+    <ol class="steps">
+      {%- for p in h.process %}
+      <li><span class="step-n num">{{ forloop.index }}</span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="platforms" aria-labelledby="plat-title">
+  <div class="wrap"><h2 id="plat-title" class="h3 center">{{ h.platforms_title }}</h2></div>
+  <div class="marquee" dir="ltr">
+    <ul class="marquee-track">
+      {%- for p in site.data.platforms.items %}<li><img src="{{ p.logo }}" alt="{% if p.label %}{% else %}{{ p.name }}{% endif %}" height="40" loading="lazy" decoding="async">{% if p.label %}<span>{{ p.label }}</span>{% endif %}</li>{% endfor %}
+      {%- for p in site.data.platforms.items %}<li aria-hidden="true"><img src="{{ p.logo }}" alt="" height="40" loading="lazy" decoding="async">{% if p.label %}<span>{{ p.label }}</span>{% endif %}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title" class="h2">{{ h.faq_title }}</h2>
+    {%- for f in h.faq %}
+    <details>
+      <summary>{{ f.q }}</summary>
+      <p>{{ f.a }}</p>
+    </details>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="audit" id="audit" aria-labelledby="audit-title">
+  <div class="wrap audit-grid">
+    <div class="audit-copy">
+      <h2 id="audit-title" class="h2">{{ h.form.title }}</h2>
+      <p class="lead">{{ h.form.lead }}</p>
+      <ul class="checks checks-light">
+        {%- for i in h.form.includes %}<li>{{ i }}</li>{% endfor %}
+      </ul>
+    </div>
+    <form class="audit-form" id="audit-form" novalidate
+      data-endpoint="{% if s.formsubmit_id != '' %}https://formsubmit.co/ajax/{{ s.formsubmit_id }}{% endif %}"
+      data-v-required="{{ h.form.v_required }}" data-v-email="{{ h.form.v_email }}" data-v-phone="{{ h.form.v_phone }}" data-v-url="{{ h.form.v_url }}" data-v-short="{{ h.form.v_short }}"
+      data-sending="{{ h.form.sending }}" data-err="{{ h.form.err }}" data-wait="{{ h.form.wait }}">
+      <div class="field">
+        <label for="f-name">{{ h.form.name }}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80">
+        <p class="f-err" id="f-name-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">{{ h.form.email }}</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" required maxlength="120">
+        <p class="f-err" id="f-email-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-wa">{{ h.form.whatsapp }}</label>
+        <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="{{ h.form.whatsapp_ph }}" required maxlength="20" pattern="\+?[0-9 ]{8,19}">
+        <p class="f-err" id="f-wa-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-site">{{ h.form.site }}</label>
+        <input id="f-site" name="website" type="url" autocomplete="url" inputmode="url" dir="ltr" placeholder="{{ h.form.site_ph }}" required maxlength="200">
+        <p class="f-err" id="f-site-err"></p>
+      </div>
+      <div class="field field-wide">
+        <label for="f-problem">{{ h.form.problem }}</label>
+        <textarea id="f-problem" name="problem" rows="4" required minlength="10" maxlength="1200"></textarea>
+        <p class="f-err" id="f-problem-err"></p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-company">Company</label>
+        <input id="f-company" name="_honey" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-foot field-wide">
+        <button class="btn btn-gold btn-lg" type="submit">{{ h.form.submit }}</button>
+        <p class="micro">{{ h.form.note }}</p>
+      </div>
+      <p class="form-alert" id="form-alert" role="alert"></p>
+    </form>
+    <div class="form-ok" id="form-ok" tabindex="-1" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>{{ h.form.ok_title }}</h3>
+      <p>{{ h.form.ok_text }}</p>
+    </div>
+  </div>
+</section>
+

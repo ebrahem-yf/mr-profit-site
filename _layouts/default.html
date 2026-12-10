@@ -1,0 +1,19 @@
+{%- include alt.html -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.layout | default: 'page' }}-layout">
+<div class="swap" id="swap">
+{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+</div>
+<div class="spell" aria-hidden="true"></div>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script src="/assets/js/main.js?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

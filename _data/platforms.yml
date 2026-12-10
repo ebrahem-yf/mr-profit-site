@@ -1,0 +1,19 @@
+# شعارات المنصات في الشريط المتحرك. label اختياري: نص يظهر بجانب الشعار
+items:
+- name: Salla
+  logo: /assets/img/platforms/salla.png
+- name: Zid
+  logo: /assets/img/platforms/zid.png
+- name: Shopify
+  logo: /assets/img/platforms/shopify.png
+- name: WordPress
+  logo: /assets/img/platforms/wordpress.svg
+- name: Semrush
+  logo: /assets/img/platforms/semrush.png
+  label: Semrush
+- name: Google Ads
+  logo: /assets/img/platforms/google-ads.png
+  label: Google Ads
+- name: Google Merchant Center
+  logo: /assets/img/platforms/merchant-center.png
+  label: Merchant Center

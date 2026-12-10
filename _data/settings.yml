@@ -1,0 +1,26 @@
+# يتم تعديل هذا الملف من لوحة التحكم: الإعدادات العامة
+brand: Mr Profit
+legal_name_ar: مستر بروفيت للتسويق الرقمي
+legal_name_en: Mr Profit Digital Marketing
+phone: "+962791126245"
+whatsapp: "962791126245"
+instagram: "https://www.instagram.com/mrprofit_marketing"
+# المعرّف العشوائي من FormSubmit (Random alias). اتركه فارغاً حتى يتم تفعيله
+formsubmit_id: "alyousef7ebrahem@gmail.com"
+hours_ar: "من الأحد إلى الخميس، 10 صباحاً حتى 6 مساءً بتوقيت السعودية"
+hours_en: "Sunday to Thursday, 10 AM to 6 PM Saudi time (GMT+3)"
+stats:
+  stores: 200
+  years: 7
+  merchants: 100
+  budget_k: 50
+  profit_k: 30
+seo:
+  ar:
+    title: "مستر بروفيت | سيو وإعلانات Google وMerchant Center للمتاجر الإلكترونية"
+    description: "وكالة تسويق رقمي تزيد مبيعات المتاجر الإلكترونية في سلة وزد وشوبيفاي ووردبريس: سيو تقني ومحتوى، إدارة حملات Google Ads، حل مشاكل Merchant Center، وأنظمة CRM. اطلب تدقيقاً مجانياً."
+    keywords: "سيو متاجر, تحسين محركات البحث, إعلانات جوجل, Google Ads, حل مشاكل Merchant Center, تعليق حساب ميرشنت سنتر, CRM للمتاجر, تسويق متاجر سلة, تسويق متاجر زد"
+  en:
+    title: "Mr Profit | SEO, Google Ads & Merchant Center for Online Stores"
+    description: "A digital marketing agency that grows online store sales on Salla, Zid, Shopify and WordPress: technical and content SEO, Google Ads management, Merchant Center fixes and CRM systems. Request a free audit."
+    keywords: "ecommerce SEO, Google Ads agency, Merchant Center suspension fix, product feed, CRM for online stores, Shopify SEO, Salla marketing"
