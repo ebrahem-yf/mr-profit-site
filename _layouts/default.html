@@ -1,5 +1,13 @@
 {%- include alt.html -%}
-<!DOCTYPE html>
+{%- comment -%} Internal links are written root-relative (/x/) and rewritten here to page-relative (../x/),
+so the site works both on mr-profit.net and on username.github.io/repo/ {%- endcomment -%}
+{%- assign depth = page.url | split: "/" | size | minus: 1 -%}
+{%- if page.url contains ".html" -%}{%- assign depth = depth | minus: 1 -%}{%- endif -%}
+{%- if depth < 1 -%}{%- assign rel = "./" -%}{%- else -%}{%- assign rel = "" -%}{%- for i in (1..depth) -%}{%- assign rel = rel | append: "../" -%}{%- endfor -%}{%- endif -%}
+{%- if page.permalink == '/404.html' -%}{%- assign rel = "/" -%}{%- endif -%}
+{%- capture href_rel -%}href="{{ rel }}{%- endcapture -%}
+{%- capture src_rel -%}src="{{ rel }}{%- endcapture -%}
+{%- capture doc -%}
 <html lang="{{ lang }}" dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}">
 <head>
 {% include head.html %}
@@ -17,3 +25,6 @@
 <script src="/assets/js/main.js?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
+{%- endcapture -%}
+<!DOCTYPE html>
+{{ doc | replace: 'href="/', href_rel | replace: 'src="/', src_rel }}
