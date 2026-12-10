@@ -50,8 +50,12 @@
       if (dlg && typeof dlg.showModal === 'function') { e.preventDefault(); dlg.showModal(); }
       return;
     }
+    var po = t.closest('.pf-open');
+    if (po) { openLightbox(po); return; }
+    var lbn = t.closest('[data-lb]');
+    if (lbn) { stepLightbox(parseInt(lbn.getAttribute('data-lb'), 10)); return; }
     if (t.closest('[data-close]')) { var d = t.closest('dialog'); if (d) d.close(); return; }
-    if (t.matches && t.matches('dialog.contact-dialog')) { t.close(); return; }
+    if (t.matches && (t.matches('dialog.contact-dialog') || t.matches('dialog.lightbox') || t.matches('.lb-inner'))) { var dd = t.closest('dialog'); if (dd) dd.close(); return; }
 
     var sw = t.closest('[data-lang-switch]');
     if (sw && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
@@ -61,7 +65,42 @@
   });
   doc.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeSubs(); closeNav(); }
+    var lb = $('#lightbox');
+    if (lb && lb.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      var fwd = e.key === 'ArrowRight' ? 1 : -1;
+      stepLightbox(root.dir === 'rtl' ? -fwd : fwd);
+    }
   });
+
+  /* ---------- Lightbox for real-work screenshots ---------- */
+  var lbItems = [], lbIndex = 0;
+  function showLightbox() {
+    var lb = $('#lightbox'), b = lbItems[lbIndex];
+    if (!lb || !b) return;
+    var img = $('.lb-img', lb);
+    img.src = b.getAttribute('data-full');
+    img.width = parseInt(b.getAttribute('data-w'), 10) || 0;
+    img.height = parseInt(b.getAttribute('data-h'), 10) || 0;
+    img.alt = b.getAttribute('data-cap') || '';
+    $('.lb-cap', lb).textContent = b.getAttribute('data-cap') || '';
+    $('.lb-count', lb).textContent = (lbIndex + 1) + ' / ' + lbItems.length;
+    var multi = lbItems.length > 1;
+    $$('.lb-btn', lb).forEach(function (x) { x.hidden = !multi; });
+  }
+  function openLightbox(btn) {
+    var lb = $('#lightbox');
+    if (!lb || typeof lb.showModal !== 'function') { window.open(btn.getAttribute('data-full'), '_blank', 'noopener'); return; }
+    var gal = btn.closest('[data-gallery]');
+    lbItems = gal ? $$('.pf-open', gal) : [btn];
+    lbIndex = Math.max(0, lbItems.indexOf(btn));
+    showLightbox();
+    lb.showModal();
+  }
+  function stepLightbox(d) {
+    if (!lbItems.length) return;
+    lbIndex = (lbIndex + d + lbItems.length) % lbItems.length;
+    showLightbox();
+  }
 
   /* ---------- Counters & in-view effects ---------- */
   function fmt(n, f) {

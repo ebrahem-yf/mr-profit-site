@@ -27,4 +27,5 @@ so the site works both on mr-profit.net and on username.github.io/repo/ {%- endc
 </html>
 {%- endcapture -%}
 <!DOCTYPE html>
-{{ doc | replace: 'href="/', href_rel | replace: 'src="/', src_rel }}
+{%- capture full_rel -%}data-full="{{ rel }}{%- endcapture -%}
+{{ doc | replace: 'href="/', href_rel | replace: 'src="/', src_rel | replace: 'data-full="/', full_rel }}

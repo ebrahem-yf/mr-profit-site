@@ -36,6 +36,17 @@
 
 <a class="wa-float" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.whatsapp_label }}">{% include ic-whatsapp.svg %}</a>
 
+<dialog class="lightbox" id="lightbox" aria-label="{{ t.enlarge }}">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" data-close aria-label="{{ t.close }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <img class="lb-img" alt="">
+    <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="{{ t.prev }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="{{ t.next }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="lb-cap"></p>
+    <p class="lb-count" dir="ltr"></p>
+  </div>
+</dialog>
+
 <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="cd-title">
   <div class="cd-inner">
     <button class="cd-close" type="button" data-close aria-label="{{ t.close }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>

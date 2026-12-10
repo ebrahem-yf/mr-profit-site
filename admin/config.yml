@@ -1109,6 +1109,124 @@ collections:
         - name: v_short
           label: v_short
           widget: string
+  - name: work
+    label: صور أعمالنا (لكل خدمة)
+    file: _data/work.yml
+    fields:
+    - name: seo
+      label: السيو
+      widget: list
+      collapsed: true
+      fields:
+      - name: img
+        label: الصورة
+        widget: image
+      - name: thumb
+        label: صورة مصغرة (اختياري)
+        widget: image
+        required: false
+      - name: w
+        label: العرض بالبكسل
+        widget: number
+        value_type: int
+        required: false
+      - name: h
+        label: الارتفاع بالبكسل
+        widget: number
+        value_type: int
+        required: false
+      - name: tw
+        label: عرض المصغرة
+        widget: number
+        value_type: int
+        required: false
+      - name: th
+        label: ارتفاع المصغرة
+        widget: number
+        value_type: int
+        required: false
+      - name: ar
+        label: العربية
+        widget: text
+      - name: en
+        label: English
+        widget: text
+    - name: ads
+      label: إعلانات Google
+      widget: list
+      collapsed: true
+      fields:
+      - name: img
+        label: الصورة
+        widget: image
+      - name: thumb
+        label: صورة مصغرة (اختياري)
+        widget: image
+        required: false
+      - name: w
+        label: العرض بالبكسل
+        widget: number
+        value_type: int
+        required: false
+      - name: h
+        label: الارتفاع بالبكسل
+        widget: number
+        value_type: int
+        required: false
+      - name: tw
+        label: عرض المصغرة
+        widget: number
+        value_type: int
+        required: false
+      - name: th
+        label: ارتفاع المصغرة
+        widget: number
+        value_type: int
+        required: false
+      - name: ar
+        label: العربية
+        widget: string
+      - name: en
+        label: English
+        widget: string
+    - name: gmc
+      label: Merchant Center
+      widget: list
+      collapsed: true
+      fields:
+      - name: img
+        label: الصورة
+        widget: image
+      - name: thumb
+        label: صورة مصغرة (اختياري)
+        widget: image
+        required: false
+      - name: w
+        label: العرض بالبكسل
+        widget: number
+        value_type: int
+        required: false
+      - name: h
+        label: الارتفاع بالبكسل
+        widget: number
+        value_type: int
+        required: false
+      - name: tw
+        label: عرض المصغرة
+        widget: number
+        value_type: int
+        required: false
+      - name: th
+        label: ارتفاع المصغرة
+        widget: number
+        value_type: int
+        required: false
+      - name: ar
+        label: العربية
+        widget: text
+      - name: en
+        label: English
+        widget: text
   - name: platforms
     label: شعارات المنصات
     file: _data/platforms.yml
@@ -1248,6 +1366,18 @@ collections:
       - name: home
         label: home
         widget: string
+      - name: enlarge
+        label: enlarge
+        widget: string
+      - name: gallery_note
+        label: gallery_note
+        widget: text
+      - name: prev
+        label: prev
+        widget: string
+      - name: next
+        label: next
+        widget: string
       - name: notfound_title
         label: notfound_title
         widget: string
@@ -1369,6 +1499,18 @@ collections:
         widget: string
       - name: home
         label: home
+        widget: string
+      - name: enlarge
+        label: enlarge
+        widget: string
+      - name: gallery_note
+        label: gallery_note
+        widget: text
+      - name: prev
+        label: prev
+        widget: string
+      - name: next
+        label: next
         widget: string
       - name: notfound_title
         label: notfound_title
