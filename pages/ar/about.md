@@ -43,4 +43,4 @@ updated: 2026-12-10
 
 ## تواصل معنا
 
-للاستفسارات أو لطلب تدقيق مجاني، زر [صفحة التواصل](/contact/) أو راسلنا على [واتساب](https://wa.me/962791126245){:target="_blank" rel="noopener noreferrer"}.
+للاستفسارات أو لطلب تدقيق مجاني، زر [صفحة التواصل](/contact/) أو راسلنا على [واتساب](https://wa.me/963993809946){:target="_blank" rel="noopener noreferrer"}.

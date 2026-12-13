@@ -43,4 +43,4 @@ updated: 2026-12-10
 
 ## Get in touch
 
-For questions or a free audit, visit our [contact page](/en/contact/) or message us on [WhatsApp](https://wa.me/962791126245){:target="_blank" rel="noopener noreferrer"}.
+For questions or a free audit, visit our [contact page](/en/contact/) or message us on [WhatsApp](https://wa.me/963993809946){:target="_blank" rel="noopener noreferrer"}.
