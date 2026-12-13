@@ -19,6 +19,15 @@ layout: default
   {%- endif %}
   <div class="wrap narrow prose">
     {{ content }}
+    {%- if page.faq %}
+    <section class="post-faq" aria-labelledby="post-faq-title">
+      <h2 id="post-faq-title">{{ t.faq_title | default: 'الأسئلة الشائعة' }}</h2>
+      {%- for f in page.faq %}
+      <h3>{{ f.q }}</h3>
+      {{ f.a | markdownify }}
+      {%- endfor %}
+    </section>
+    {%- endif %}
   </div>
   <aside class="wrap narrow">
     <div class="post-cta">
