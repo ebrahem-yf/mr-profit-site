@@ -256,7 +256,7 @@ button{font:inherit;cursor:pointer}
 .form-ok{text-align:center;justify-items:center;padding:clamp(36px,6vw,64px)}
 .form-ok svg{width:64px;height:64px;color:#16a34a;margin-bottom:10px}
 .form-ok h3{font-size:1.6rem}
-.form-ok[hidden]{display:none}
+.form-ok[hidden],.audit-form[hidden]{display:none}
 
 /* Footer */
 .site-footer{background:#07064f;color:#b9c1ee;padding:clamp(44px,7vw,72px) 0 24px}
