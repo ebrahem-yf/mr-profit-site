@@ -269,7 +269,6 @@ button{font:inherit;cursor:pointer}
 .foot{display:grid;gap:30px}
 @media (min-width:860px){.foot{grid-template-columns:1.5fr 1fr 1fr 1fr}}
 .foot-line{margin-top:14px;font-size:.95rem;max-width:34ch;color:#9aa3dc}
-[dir=rtl] .foot-line{text-align:right}
 .foot-col h2{font-size:1rem;color:#fff;margin-bottom:12px}
 .foot-col ul{list-style:none;display:grid;gap:6px}
 .foot-col a{color:#c9d0f5;text-decoration:none}
