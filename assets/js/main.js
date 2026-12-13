@@ -238,10 +238,24 @@
       }).finally(function () { if (timer) clearTimeout(timer); });
     });
 
+    // Success toast: shows for a few seconds, then hides by itself; the form resets for a new request
+    var okTimer = null;
     function showOk() {
-      form.hidden = true;
-      if (ok) { ok.hidden = false; ok.focus(); }
+      form.reset();
+      fields.forEach(function (f) { setErr(f, ''); });
+      btn.disabled = false; btn.textContent = label;
+      if (!ok) return;
+      clearTimeout(okTimer);
+      ok.hidden = false;
+      requestAnimationFrame(function () { ok.classList.add('show'); });
+      okTimer = setTimeout(hideOk, 4500);
     }
+    function hideOk() {
+      if (!ok) return;
+      ok.classList.remove('show');
+      setTimeout(function () { ok.hidden = true; }, reduce ? 0 : 300);
+    }
+    if (ok) ok.addEventListener('click', hideOk);
   }
 
   /* ---------- Magic language switch ---------- */
