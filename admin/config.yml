@@ -1338,6 +1338,21 @@ collections:
       - name: rights
         label: rights
         widget: string
+      - name: cookie_text
+        label: cookie_text
+        widget: string
+      - name: cookie_accept
+        label: cookie_accept
+        widget: string
+      - name: cookie_reject
+        label: cookie_reject
+        widget: string
+      - name: cookie_more
+        label: cookie_more
+        widget: string
+      - name: cookie_settings
+        label: cookie_settings
+        widget: string
       - name: whatsapp_label
         label: whatsapp_label
         widget: string
@@ -1471,6 +1486,21 @@ collections:
         widget: string
       - name: rights
         label: rights
+        widget: string
+      - name: cookie_text
+        label: cookie_text
+        widget: string
+      - name: cookie_accept
+        label: cookie_accept
+        widget: string
+      - name: cookie_reject
+        label: cookie_reject
+        widget: string
+      - name: cookie_more
+        label: cookie_more
+        widget: string
+      - name: cookie_settings
+        label: cookie_settings
         widget: string
       - name: whatsapp_label
         label: whatsapp_label
