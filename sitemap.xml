@@ -6,9 +6,16 @@ sitemap: false
   خريطة الموقع لـ Google. تُبنى تلقائياً مع كل نشر على GitHub Pages، فأي صفحة أو مقال جديد يدخلها بدون أي تعديل هنا.
   - تُستبعد الصفحات التي فيها sitemap: false أو noindex: true (لوحة التحكم، 404، ...).
   - lastmod: last_modified_at ثم updated ثم تاريخ النشر. صفحة المدونة تأخذ تاريخ أحدث مقال بلغتها.
-  - hreflang موجود في <head> كل صفحة، ولا يُكرَّر هنا حتى يظهر الملف مرتباً في المتصفح (Chrome لا يعرض شجرة XML إذا احتوت وسوم xhtml).
+  - الترتيب: الرئيسية، ثم المدونة، ثم الصفحات، ثم المقالات من الأحدث.
+  - hreflang موجود في وسوم <link rel="alternate"> داخل كل صفحة (Google يقبل أياً من الطريقتين)، ولذلك لا يتكرر هنا حتى يبقى الملف مقروءاً في المتصفح.
 {%- endcomment -%}
-{%- assign docs = site.pages | concat: site.posts -%}
+{%- assign homes = site.pages | where: 'layout', 'home' | sort: 'url' -%}
+{%- assign blogs = site.pages | where: 'layout', 'blog' | sort: 'url' -%}
+{%- assign others = site.pages | where_exp: 'p', "p.layout != 'home' and p.layout != 'blog'" -%}
+{%- assign others_ar = others | where_exp: 'p', "p.lang != 'en'" | sort: 'order', 'last' -%}
+{%- assign others_en = others | where: 'lang', 'en' | sort: 'order', 'last' -%}
+{%- assign others = others_ar | concat: others_en -%}
+{%- assign docs = homes | concat: blogs | concat: others | concat: site.posts -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 {%- for d in docs -%}
