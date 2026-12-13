@@ -23,7 +23,9 @@ Apart from the usage statistics described under "Cookies and analytics", we only
 
 We use **Google Analytics** to understand how visitors use the site, such as which pages are viewed, how long visits last, device and browser type, approximate country, and where visitors came from. It sets cookies (such as `_ga` and `_ga_*`) in your browser, and the data is sent to Google, which processes it on our behalf under the [Google Privacy Policy](https://policies.google.com/privacy). We use this data in aggregate to improve the site and measure our campaigns. We don't use it to identify you personally, and we don't send contact form data to Google.
 
-You can prevent this by deleting or blocking cookies in your browser settings, or by installing the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout). To learn more, see [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
+**Google Analytics only runs after you agree.** On your first visit a banner lets you choose "Accept" or "Reject". Until you accept, the analytics script is not loaded and nothing is sent to Google. We store your choice in your browser (local storage) so we don't ask on every visit. You can change it at any time from the "Cookie settings" link at the bottom of every page, and if you reject, we delete the Google Analytics cookies from your browser.
+
+You can also delete or block cookies in your browser settings, or install the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout). To learn more, see [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
 ## Why we use your data
 

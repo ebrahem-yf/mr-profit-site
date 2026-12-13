@@ -30,11 +30,17 @@
     </div>
   </div>
   <div class="wrap foot-base">
-    <p>© {{ site.time | date: '%Y' }} {% if lang == 'en' %}{{ s.legal_name_en }}{% else %}{{ s.legal_name_ar }}{% endif %}. {{ t.rights }}.</p>
+    <p>© {{ site.time | date: '%Y' }} {% if lang == 'en' %}{{ s.legal_name_en }}{% else %}{{ s.legal_name_ar }}{% endif %}. {{ t.rights }}. <button class="foot-cookie" type="button" data-consent-open>{{ t.cookie_settings }}</button></p>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.whatsapp_label }}">{% include ic-whatsapp.svg %}</a>
+<section class="cookie-bar" id="cookie-bar" role="region" aria-label="{{ t.cookie_settings }}" hidden>
+  <p class="cookie-text">{{ t.cookie_text }} <a href="{% if lang == 'en' %}/en/privacy-policy/{% else %}/privacy-policy/{% endif %}">{{ t.cookie_more }}</a></p>
+  <div class="cookie-actions">
+    <button class="btn btn-gold" type="button" data-consent="granted">{{ t.cookie_accept }}</button>
+    <button class="btn btn-ghost-navy" type="button" data-consent="denied">{{ t.cookie_reject }}</button>
+  </div>
+</section>
 
 <dialog class="lightbox" id="lightbox" aria-label="{{ t.enlarge }}">
   <div class="lb-inner">

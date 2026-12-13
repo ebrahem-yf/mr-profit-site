@@ -12,9 +12,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://tagmanager.google.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.gstatic.com https://ssl.gstatic.com; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- Google tag (gtag.js) for Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GENR6TGEQK"></script>
-<script src="/assets/js/gtag-init.js"></script>
+<!-- Cookie consent + Google Analytics 4: gtag.js loads only after the visitor accepts -->
+<script src="/assets/js/consent.js"></script>
 <title>{{ ptitle | escape }}</title>
 <meta name="description" content="{{ pdesc | escape }}">
 {%- if pkeys %}

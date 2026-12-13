@@ -50,6 +50,13 @@
       if (dlg && typeof dlg.showModal === 'function') { e.preventDefault(); dlg.showModal(); }
       return;
     }
+    var cc = t.closest('[data-consent]');
+    if (cc) {
+      if (window.mrpConsent) window.mrpConsent.set(cc.getAttribute('data-consent'));
+      var bar = $('#cookie-bar'); if (bar) bar.hidden = true;
+      return;
+    }
+    if (t.closest('[data-consent-open]')) { var cb = $('#cookie-bar'); if (cb) { cb.hidden = false; var fb = cb.querySelector('button'); if (fb) fb.focus(); } return; }
     var po = t.closest('.pf-open');
     if (po) { openLightbox(po); return; }
     var lbn = t.closest('[data-lb]');
@@ -317,9 +324,14 @@
   window.addEventListener('popstate', function () { location.reload(); });
 
   /* ---------- Init ---------- */
+  function initConsent(scope) {
+    var bar = scope.querySelector ? scope.querySelector('#cookie-bar') : null;
+    if (bar && window.mrpConsent && !window.mrpConsent.choice()) bar.hidden = false;
+  }
   function init(scope) {
     observe(scope);
     initForm(scope);
+    initConsent(scope);
   }
   init(doc);
 })();
