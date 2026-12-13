@@ -13,7 +13,7 @@ This policy explains how **Mr Profit** handles your personal data when you use m
 
 ## Data we collect
 
-Apart from the usage statistics described under "Cookies and analytics", we only collect data you give us yourself, when you:
+Apart from the usage statistics and analytics described under "Cookies and analytics", we only collect data you give us yourself, when you:
 
 - **Fill in the audit request form:** name, email, WhatsApp number, store URL, and a description of your problem.
 - **Contact us on WhatsApp, by phone or on Instagram:** what you send us in the conversation.
@@ -23,7 +23,9 @@ Apart from the usage statistics described under "Cookies and analytics", we only
 
 We use **Google Analytics** to understand how visitors use the site, such as which pages are viewed, how long visits last, device and browser type, approximate country, and where visitors came from. It sets cookies (such as `_ga` and `_ga_*`) in your browser, and the data is sent to Google, which processes it on our behalf under the [Google Privacy Policy](https://policies.google.com/privacy). We use this data in aggregate to improve the site and measure our campaigns. We don't use it to identify you personally, and we don't send contact form data to Google.
 
-**Google Analytics only runs after you agree.** On your first visit a banner lets you choose "Accept" or "Reject". Until you accept, the analytics script is not loaded and nothing is sent to Google. We store your choice in your browser (local storage) so we don't ask on every visit. You can change it at any time from the "Cookie settings" link at the bottom of every page, and if you reject, we delete the Google Analytics cookies from your browser.
+We also use **Microsoft Clarity** to understand the user experience through heatmaps and anonymized session recordings of how the site is browsed (scrolling, clicks and pointer movement). Clarity masks what is typed into form fields by default, sets cookies (such as `_clck` and `_clsk`), and Microsoft processes the data under the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).
+
+**These tools only run after you agree.** On your first visit a banner lets you choose "Accept" or "Reject". Until you accept, the analytics scripts are not loaded and nothing is sent to Google or Microsoft. We store your choice in your browser (local storage) so we don't ask on every visit. You can change it at any time from the "Cookie settings" link at the bottom of every page, and if you reject, we delete the Google Analytics and Clarity cookies from your browser.
 
 You can also delete or block cookies in your browser settings, or install the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout). To learn more, see [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
@@ -41,6 +43,7 @@ We share data only with service providers we need to run the site and our work, 
 
 - **Web3Forms:** delivers contact form messages to our email.
 - **Google Analytics:** measures site traffic and usage as described above.
+- **Microsoft Clarity:** analyzes the user experience as described above.
 - **GitHub Pages:** hosts the site and may log IP addresses for security and operations.
 - **Meta (WhatsApp and Instagram):** when you contact us through these apps, under their own privacy policies.
 
