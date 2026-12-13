@@ -61,6 +61,12 @@ collections:
     label: تاريخ النشر
     widget: datetime
     format: YYYY-MM-DD HH:mm:ss ZZ
+  - name: last_modified_at
+    label: تاريخ آخر تحديث (عند تعديل مقال منشور)
+    widget: datetime
+    format: YYYY-MM-DD HH:mm:ss ZZ
+    required: false
+    hint: حدّثه كلما عدّلت محتوى المقال بشكل مهم، ليظهر التاريخ الجديد في خريطة الموقع ولـ Google.
   - name: image
     label: صورة المقال (1200×630)
     widget: image
@@ -129,6 +135,12 @@ collections:
     label: تاريخ النشر
     widget: datetime
     format: YYYY-MM-DD HH:mm:ss ZZ
+  - name: last_modified_at
+    label: تاريخ آخر تحديث (عند تعديل مقال منشور)
+    widget: datetime
+    format: YYYY-MM-DD HH:mm:ss ZZ
+    required: false
+    hint: حدّثه كلما عدّلت محتوى المقال بشكل مهم، ليظهر التاريخ الجديد في خريطة الموقع ولـ Google.
   - name: image
     label: صورة المقال (1200×630)
     widget: image

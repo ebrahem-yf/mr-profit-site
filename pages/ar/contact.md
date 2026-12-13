@@ -1,6 +1,7 @@
 ---
 title: تواصل معنا
 nav_title: تواصل معنا
+last_modified_at: 2026-12-10
 ref: contact
 permalink: /contact/
 in_footer: true
