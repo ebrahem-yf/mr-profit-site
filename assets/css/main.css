@@ -234,7 +234,7 @@ button{font:inherit;cursor:pointer}
 .audit .lead{color:#c9d0f5}
 .checks-light li{color:#fff}
 .checks-light li::before{background-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%230b0a6e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.audit-form,.form-ok{background:#fff;color:var(--ink);border-radius:var(--r-l);padding:clamp(20px,4vw,36px);display:grid;gap:4px 18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.audit-form{background:#fff;color:var(--ink);border-radius:var(--r-l);padding:clamp(20px,4vw,36px);display:grid;gap:4px 18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 @media (min-width:640px){.audit-form{grid-template-columns:1fr 1fr}}
 .field-wide,.form-alert{grid-column:1/-1}
 .field label{display:block;font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:6px}
@@ -253,10 +253,16 @@ button{font:inherit;cursor:pointer}
 .form-foot .btn[disabled]{opacity:.7;cursor:progress}
 .form-alert{margin:10px 0 0;color:#b42318;font-weight:700}
 .form-alert:empty{display:none}
-.form-ok{text-align:center;justify-items:center;padding:clamp(36px,6vw,64px)}
-.form-ok svg{width:64px;height:64px;color:#16a34a;margin-bottom:10px}
-.form-ok h3{font-size:1.6rem}
+/* Success toast */
+.form-ok{position:fixed;z-index:70;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:opacity .3s,transform .3s;
+  display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);background:#fff;color:var(--ink);border-radius:var(--r-l);
+  padding:16px 22px;border-inline-start:5px solid #16a34a;box-shadow:0 24px 48px -16px rgba(11,10,110,.45);cursor:pointer}
+.form-ok.show{opacity:1;transform:translate(-50%,0)}
+.form-ok svg{width:40px;height:40px;flex:none;color:#16a34a}
+.form-ok h3{font-size:1.1rem;margin:0}
+.form-ok p{margin:2px 0 0;font-size:.95rem;color:#475569}
 .form-ok[hidden],.audit-form[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.form-ok{transition:none}}
 
 /* Footer */
 .site-footer{background:#07064f;color:#b9c1ee;padding:clamp(44px,7vw,72px) 0 24px}
