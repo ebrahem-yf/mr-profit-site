@@ -74,6 +74,13 @@ collections:
     widget: string
     required: false
     hint: ضع نفس المعرّف في المقال العربي والإنجليزي ليعمل زر تبديل اللغة بينهما.
+  - name: faq
+    label: الأسئلة الشائعة (تظهر أسفل المقال وفي سكيما FAQPage)
+    widget: list
+    required: false
+    fields:
+    - { name: q, label: السؤال, widget: string }
+    - { name: a, label: الجواب, widget: text }
   - name: body
     label: المحتوى
     widget: markdown
@@ -135,6 +142,13 @@ collections:
     widget: string
     required: false
     hint: ضع نفس المعرّف في المقال العربي والإنجليزي ليعمل زر تبديل اللغة بينهما.
+  - name: faq
+    label: الأسئلة الشائعة (FAQ)
+    widget: list
+    required: false
+    fields:
+    - { name: q, label: السؤال, widget: string }
+    - { name: a, label: الجواب, widget: text }
   - name: body
     label: المحتوى
     widget: markdown
