@@ -70,7 +70,7 @@ button{font:inherit;cursor:pointer}
 .btn-navy:hover{background:var(--navy-3)}
 .btn-lg{min-height:56px;padding:.7em 1.6em;font-size:1.08rem}
 .btn-wa{background:#128c4a;color:#fff}
-.btn-ig{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn-ig,.btn-ig-dark{background:linear-gradient(45deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%);color:#fff;border:0;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 
 /* Header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
@@ -275,8 +275,7 @@ button{font:inherit;cursor:pointer}
 .foot-col a:hover{color:var(--gold);text-decoration:underline}
 .foot-social{display:flex;flex-wrap:wrap;gap:10px}
 .foot-social .btn{min-height:44px;font-size:.95rem}
-.btn-ig-dark{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
-.btn-ig-dark:hover{background:rgba(255,255,255,.16)}
+.btn-ig:hover,.btn-ig-dark:hover{filter:brightness(1.08)}
 .foot-base{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:.88rem}
 .foot-base p{margin:0}
 .foot-cookie{background:none;border:0;padding:0;margin-inline-start:.5em;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
