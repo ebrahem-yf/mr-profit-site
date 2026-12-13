@@ -8,7 +8,7 @@ instagram: "https://www.instagram.com/mrprofit_marketing"
 # المعرّف العشوائي من FormSubmit (Random alias). اتركه فارغاً حتى يتم تفعيله
 formsubmit_id: "482927fa6aaa5f61c5e256d742bbf7ba"
 # مفتاح Web3Forms (Access Key). إذا كُتب هنا يُرسل النموذج عبر Web3Forms بدل FormSubmit. اتركه فارغاً لاستخدام FormSubmit
-web3forms_key: ""
+web3forms_key: "5ed522ae-3026-453d-a08f-9801dbea7dc3"
 hours_ar: "من الأحد إلى الخميس، 10 صباحاً حتى 6 مساءً بتوقيت السعودية"
 hours_en: "Sunday to Thursday, 10 AM to 6 PM Saudi time (GMT+3)"
 stats:
