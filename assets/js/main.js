@@ -64,6 +64,12 @@
     if (t.closest('[data-close]')) { var d = t.closest('dialog'); if (d) d.close(); return; }
     if (t.matches && (t.matches('dialog.contact-dialog') || t.matches('dialog.lightbox') || t.matches('.lb-inner'))) { var dd = t.closest('dialog'); if (dd) dd.close(); return; }
 
+    // Any "#audit" button on a page that has the form: scroll to it and put the cursor in the first field
+    var au = t.closest('a[href$="#audit"]');
+    if (au && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0 && goAudit(au.getAttribute('href'))) {
+      e.preventDefault();
+      return;
+    }
     var sw = t.closest('[data-lang-switch]');
     if (sw && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
       e.preventDefault();
@@ -322,6 +328,22 @@
     }).catch(function () { location.href = url; });
   }
   window.addEventListener('popstate', function () { location.reload(); });
+
+  /* ---------- Jump to the audit form ---------- */
+  function goAudit(href) {
+    var sec = doc.getElementById('audit'), field = doc.getElementById('f-name');
+    if (!sec || !field) return false;
+    if (href && href.charAt(0) !== '#') {
+      // a link to another page's form: follow it unless it points at this page
+      var u; try { u = new URL(href, location.href); } catch (_) { return false; }
+      if (u.pathname !== location.pathname) return false;
+    }
+    sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(history.state, '', '#audit');
+    setTimeout(function () { try { field.focus({ preventScroll: true }); } catch (_) { field.focus(); } }, reduce ? 0 : 650);
+    return true;
+  }
+  if (location.hash === '#audit') window.addEventListener('load', function () { goAudit('#audit'); });
 
   /* ---------- Init ---------- */
   function initConsent(scope) {

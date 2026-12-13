@@ -20,7 +20,7 @@
         {%- if about %}<li><a class="nav-link" href="{{ about.url }}">{{ t.about }}</a></li>{% endif %}
         <li><a class="nav-link" href="{{ contactp.url | default: home_url }}" data-contact>{{ t.contact }}</a></li>
       </ul>
-      <a class="btn btn-gold nav-cta" href="{{ home_url }}#audit">{{ t.cta }}</a>
+      <a class="btn btn-gold nav-cta" href="{% if page.layout == 'service' or page.layout == 'home' %}#audit{% else %}{{ home_url }}#audit{% endif %}">{{ t.cta }}</a>
     </nav>
     <a class="lang-switch" href="{{ alt_url }}" hreflang="{{ olang }}" aria-label="{{ t.lang_switch_label }}" data-lang-switch>{{ t.lang_switch }}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{ t.menu }}"><span></span><span></span></button>
