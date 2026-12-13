@@ -11,7 +11,8 @@ sitemap: false
 {%- endcomment -%}
 {%- assign homes = site.pages | where: 'layout', 'home' | sort: 'url' -%}
 {%- assign blogs = site.pages | where: 'layout', 'blog' | sort: 'url' -%}
-{%- assign others = site.pages | where_exp: 'p', "p.layout != 'home' and p.layout != 'blog'" -%}
+{%- comment -%} GitHub Pages runs Jekyll 3, whose where_exp does not support "and", so filter twice {%- endcomment -%}
+{%- assign others = site.pages | where_exp: 'p', "p.layout != 'home'" | where_exp: 'p', "p.layout != 'blog'" -%}
 {%- assign others_ar = others | where_exp: 'p', "p.lang != 'en'" | sort: 'order', 'last' -%}
 {%- assign others_en = others | where: 'lang', 'en' | sort: 'order', 'last' -%}
 {%- assign others = others_ar | concat: others_en -%}
