@@ -48,6 +48,10 @@ ar:
   next: "التالي"
   notfound_title: "هذه الصفحة غير موجودة"
   notfound_text: "ربما تغيّر الرابط أو حُذفت الصفحة."
+  sp_wa: "أو اسألنا على واتساب"
+  sp_note: "بدون تكلفة وبدون التزام. نرد خلال يوم عمل."
+  sp_related: "خدماتنا الأخرى"
+  learn_more: "تفاصيل الخدمة"
 en:
   skip: "Skip to content"
   services: "Services"
@@ -98,3 +102,7 @@ en:
   next: "Next"
   notfound_title: "This page doesn't exist"
   notfound_text: "The link may have changed or the page was removed."
+  sp_wa: "Or ask us on WhatsApp"
+  sp_note: "No cost, no commitment. We reply within one business day."
+  sp_related: "Our other services"
+  learn_more: "Service details"

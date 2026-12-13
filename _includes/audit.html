@@ -1,0 +1,65 @@
+{%- comment -%} Free audit form, shared by the homepage and the service pages {%- endcomment -%}
+{%- assign h = site.data.home[lang] -%}
+<section class="audit" id="audit" aria-labelledby="audit-title">
+  <div class="wrap audit-grid">
+    <div class="audit-copy">
+      <h2 id="audit-title" class="h2">{{ h.form.title }}</h2>
+      <p class="lead">{{ h.form.lead }}</p>
+      <ul class="checks checks-light">
+        {%- for i in h.form.includes %}<li>{{ i }}</li>{% endfor %}
+      </ul>
+    </div>
+    <form class="audit-form" id="audit-form" novalidate
+      data-w3key="{{ s.web3forms_key }}"
+      data-v-required="{{ h.form.v_required }}" data-v-email="{{ h.form.v_email }}" data-v-phone="{{ h.form.v_phone }}" data-v-url="{{ h.form.v_url }}" data-v-short="{{ h.form.v_short }}" data-v-select="{{ h.form.v_select }}"
+      data-sending="{{ h.form.sending }}" data-err="{{ h.form.err }}" data-wait="{{ h.form.wait }}">
+      <div class="field">
+        <label for="f-name">{{ h.form.name }}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80">
+        <p class="f-err" id="f-name-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">{{ h.form.email }}</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" required maxlength="120">
+        <p class="f-err" id="f-email-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-wa">{{ h.form.whatsapp }}</label>
+        <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="{{ h.form.whatsapp_ph }}" required maxlength="20" pattern="\+?[0-9 ]{8,19}">
+        <p class="f-err" id="f-wa-err"></p>
+      </div>
+      <div class="field">
+        <label for="f-site">{{ h.form.site }}</label>
+        <input id="f-site" name="website" type="url" autocomplete="url" inputmode="url" dir="ltr" placeholder="{{ h.form.site_ph }}" required maxlength="200">
+        <p class="f-err" id="f-site-err"></p>
+      </div>
+      <div class="field field-wide">
+        <label for="f-sales">{{ h.form.sales }}</label>
+        <select id="f-sales" name="sales" required>
+          <option value="">{{ h.form.sales_ph }}</option>
+          {%- for o in h.form.sales_opts %}<option>{{ o }}</option>{% endfor %}
+        </select>
+        <p class="f-err" id="f-sales-err"></p>
+      </div>
+      <div class="field field-wide">
+        <label for="f-problem">{{ h.form.problem }}</label>
+        <textarea id="f-problem" name="problem" rows="4" required minlength="10" maxlength="1200"></textarea>
+        <p class="f-err" id="f-problem-err"></p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-company">Company</label>
+        <input id="f-company" name="_honey" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-foot field-wide">
+        <button class="btn btn-gold btn-lg" type="submit">{{ h.form.submit }}</button>
+        <p class="micro">{{ h.form.note }}</p>
+      </div>
+      <p class="form-alert" id="form-alert" role="alert"></p>
+    </form>
+    <div class="form-ok" id="form-ok" role="status" aria-live="polite" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><h3>{{ h.form.ok_title }}</h3><p>{{ h.form.ok_text }}</p></div>
+    </div>
+  </div>
+</section>
+

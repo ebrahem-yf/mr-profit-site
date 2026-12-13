@@ -1,0 +1,108 @@
+---
+layout: default
+---
+{%- include alt.html -%}
+{%- assign k = page.svc -%}
+{%- assign related = site.pages | where: "layout", "service" | where: "lang", lang | sort: "order" -%}
+<article class="svc-page svc-{{ k }}">
+  <header class="sp-hero">
+    <div class="wrap sp-hero-grid">
+      <div class="sp-hero-copy">
+        <nav class="crumbs" aria-label="breadcrumb"><a href="{{ home_url }}">{{ t.home }}</a><span aria-hidden="true">/</span><span>{{ page.title }}</span></nav>
+        <p class="svc-tag">{{ page.tag }}</p>
+        <h1 class="h1">{{ page.h1 | default: page.title }}</h1>
+        <p class="lead">{{ page.lead }}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="#audit">{{ page.cta | default: t.cta }}</a>
+          <a class="link-wa" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include ic-whatsapp.svg %}{{ t.sp_wa }}</a>
+        </div>
+        <p class="micro">{{ t.sp_note }}</p>
+      </div>
+      {%- if page.stats %}
+      <dl class="sp-stats">
+        {%- for st in page.stats %}
+        <div><dt class="num" dir="ltr">{{ st.n }}</dt><dd>{{ st.d }}</dd></div>
+        {%- endfor %}
+        {%- if page.stats_source %}<p class="sp-src"><a href="{{ page.stats_url }}" target="_blank" rel="noopener noreferrer">{{ page.stats_source }}</a></p>{% endif %}
+      </dl>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if page.offers %}
+  <section class="sp-sec" aria-labelledby="sp-offer">
+    <div class="wrap">
+      <h2 id="sp-offer" class="h2">{{ page.offer_title }}</h2>
+      {%- if page.offer_lead %}<p class="lead">{{ page.offer_lead }}</p>{% endif %}
+      <ul class="sp-cards">
+        {%- for o in page.offers %}
+        <li><h3>{{ o.t }}</h3><p>{{ o.d }}</p>{% if o.items %}<ul class="sp-ticks">{% for i in o.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- assign work = site.data.work[k] -%}
+  {%- if work and work.size > 0 %}
+  <section class="sp-sec sp-results" aria-labelledby="sp-res">
+    <div class="wrap sp-res-grid">
+      <div class="sp-res-copy">
+        <h2 id="sp-res" class="h2">{{ page.results_title }}</h2>
+        {%- if page.results_lead %}<p class="lead">{{ page.results_lead }}</p>{% endif %}
+        {%- if page.results_points %}
+        <ul class="checks">{% for r in page.results_points %}<li>{{ r }}</li>{% endfor %}</ul>
+        {%- endif %}
+      </div>
+      {% include proof.html key=k %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if content and content != "" %}
+  <section class="sp-sec sp-prose" aria-label="{{ page.title }}">
+    <div class="wrap narrow prose">
+      {{ content }}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if page.process %}
+  <section class="sp-sec process" aria-labelledby="sp-proc">
+    <div class="wrap">
+      <h2 id="sp-proc" class="h2">{{ page.process_title }}</h2>
+      <ol class="steps">
+        {%- for p in page.process %}
+        <li><span class="step-n num">{{ forloop.index }}</span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if page.faq %}
+  <section class="faq" aria-labelledby="sp-faq">
+    <div class="wrap narrow">
+      <h2 id="sp-faq" class="h2">{{ t.faq_title }}</h2>
+      {%- for f in page.faq %}
+      <details>
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  <nav class="sp-related" aria-labelledby="sp-rel">
+    <div class="wrap">
+      <h2 id="sp-rel" class="h3">{{ t.sp_related }}</h2>
+      <ul>
+        {%- for r in related %}{% unless r.url == page.url %}
+        <li><a class="sp-rel-card svc-{{ r.svc }}" href="{{ r.url }}"><span class="dot dot-{{ r.svc }}"></span><strong>{{ r.title }}</strong><span>{{ r.card }}</span></a></li>
+        {%- endunless %}{% endfor %}
+      </ul>
+    </div>
+  </nav>
+</article>
+{% include audit.html %}
