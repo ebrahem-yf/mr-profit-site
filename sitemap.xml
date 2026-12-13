@@ -6,18 +6,24 @@ sitemap: false
   خريطة الموقع لـ Google. تُبنى تلقائياً مع كل نشر على GitHub Pages، فأي صفحة أو مقال جديد يدخلها بدون أي تعديل هنا.
   - تُستبعد الصفحات التي فيها sitemap: false أو noindex: true (لوحة التحكم، 404، ...).
   - lastmod: last_modified_at ثم updated ثم تاريخ النشر. صفحة المدونة تأخذ تاريخ أحدث مقال بلغتها.
-  - hreflang: الصفحات والمقالات التي تحمل نفس ref تُربط بنسختها في اللغة الأخرى، وx-default هي العربية.
+  - الترتيب: الرئيسية، ثم المدونة، ثم الصفحات، ثم المقالات من الأحدث.
+  - hreflang موجود في وسوم <link rel="alternate"> داخل كل صفحة (Google يقبل أياً من الطريقتين)، ولذلك لا يتكرر هنا حتى يبقى الملف مقروءاً في المتصفح.
 {%- endcomment -%}
-{%- assign docs = site.pages | concat: site.posts -%}
+{%- assign homes = site.pages | where: 'layout', 'home' | sort: 'url' -%}
+{%- assign blogs = site.pages | where: 'layout', 'blog' | sort: 'url' -%}
+{%- assign others = site.pages | where_exp: 'p', "p.layout != 'home' and p.layout != 'blog'" -%}
+{%- assign others_ar = others | where_exp: 'p', "p.lang != 'en'" | sort: 'order', 'last' -%}
+{%- assign others_en = others | where: 'lang', 'en' | sort: 'order', 'last' -%}
+{%- assign others = others_ar | concat: others_en -%}
+{%- assign docs = homes | concat: blogs | concat: others | concat: site.posts -%}
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 {%- for d in docs -%}
   {%- if d.sitemap == false or d.noindex -%}{%- continue -%}{%- endif -%}
   {%- if d.url contains '/admin' -%}{%- continue -%}{%- endif -%}
   {%- assign last_char = d.url | slice: -1 -%}
   {%- unless last_char == '/' or d.url contains '.html' -%}{%- continue -%}{%- endunless -%}
   {%- assign lang = d.lang | default: 'ar' -%}
-  {%- if lang == 'en' -%}{%- assign olang = 'ar' -%}{%- else -%}{%- assign olang = 'en' -%}{%- endif -%}
 
   {%- assign mod = d.last_modified_at | default: d.updated | default: d.date -%}
   {%- if d.layout == 'blog' -%}
@@ -29,29 +35,11 @@ sitemap: false
         {%- if a > b -%}{%- assign mod = pm -%}{%- endif -%}
       {%- endif -%}
     {%- endfor -%}
-  {%- endif -%}
-
-  {%- assign alt = nil -%}
-  {%- if d.ref -%}
-    {%- assign alts = site.pages | where: 'ref', d.ref | where: 'lang', olang -%}
-    {%- if alts.size == 0 -%}{%- assign alts = site.posts | where: 'ref', d.ref | where: 'lang', olang -%}{%- endif -%}
-    {%- for a_doc in alts -%}
-      {%- unless a_doc.sitemap == false or a_doc.noindex -%}{%- assign alt = a_doc -%}{%- break -%}{%- endunless -%}
-    {%- endfor -%}
   {%- endif %}
   <url>
     <loc>{{ d.url | absolute_url | xml_escape }}</loc>
     {%- if mod %}
     <lastmod>{{ mod | date_to_xmlschema }}</lastmod>
-    {%- endif %}
-    {%- if alt %}
-    <xhtml:link rel="alternate" hreflang="{{ lang }}" href="{{ d.url | absolute_url | xml_escape }}"/>
-    <xhtml:link rel="alternate" hreflang="{{ olang }}" href="{{ alt.url | absolute_url | xml_escape }}"/>
-    {%- if lang == 'ar' %}
-    <xhtml:link rel="alternate" hreflang="x-default" href="{{ d.url | absolute_url | xml_escape }}"/>
-    {%- else %}
-    <xhtml:link rel="alternate" hreflang="x-default" href="{{ alt.url | absolute_url | xml_escape }}"/>
-    {%- endif %}
     {%- endif %}
     {%- if d.image %}
     <image:image>
