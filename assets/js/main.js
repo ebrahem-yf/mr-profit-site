@@ -183,8 +183,11 @@
       var last = parseInt(sessionStorage.getItem(KEY) || '0', 10);
       if (Date.now() - last < 60000) { alertEl.textContent = ds.wait; return; }
 
-      var endpoint = ds.endpoint;
-      if (!endpoint || !/^https:\/\/formsubmit\.co\/ajax\/[A-Za-z0-9@._-]+$/.test(endpoint)) { alertEl.textContent = ds.err; return; }
+      // Web3Forms when an access key is set, otherwise FormSubmit
+      var w3key = ds.w3key || '';
+      var endpoint = w3key ? 'https://api.web3forms.com/submit' : ds.endpoint;
+      if (w3key ? !/^[A-Za-z0-9-]{20,64}$/.test(w3key)
+                : (!endpoint || !/^https:\/\/formsubmit\.co\/ajax\/[A-Za-z0-9@._-]+$/.test(endpoint))) { alertEl.textContent = ds.err; return; }
 
       var payload = {
         name: form.elements.name.value.trim().slice(0, 80),
@@ -199,6 +202,17 @@
         _captcha: 'false',
         _honey: ''
       };
+      if (w3key) {
+        payload = {
+          access_key: w3key,
+          subject: payload._subject,
+          from_name: 'mr-profit.net',
+          botcheck: false,
+          name: payload.name, email: payload.email, whatsapp: payload.whatsapp,
+          website: payload.website, monthly_sales: payload.monthly_sales,
+          problem: payload.problem, language: payload.language
+        };
+      }
       btn.disabled = true; btn.textContent = ds.sending;
       var ctrl = 'AbortController' in window ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;

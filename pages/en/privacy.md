@@ -6,7 +6,7 @@ permalink: /en/privacy-policy/
 in_footer: true
 order: 4
 description: "Mr Profit's privacy policy: what data we collect through the contact form, why, who we share it with, and how to ask for it to be corrected or deleted."
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 This policy explains how **Mr Profit** handles your personal data when you use mr-profit.net or contact us. By using the site, you agree to it.
@@ -33,7 +33,7 @@ We never sell or rent your data, and we don't send you marketing messages withou
 
 We share data only with service providers we need to run the site and our work, and only as much as needed:
 
-- **FormSubmit:** delivers contact form messages to our email.
+- **Web3Forms:** delivers contact form messages to our email.
 - **GitHub Pages:** hosts the site and may log IP addresses for security and operations.
 - **Meta (WhatsApp and Instagram):** when you contact us through these apps, under their own privacy policies.
 
