@@ -9,4 +9,6 @@
 {%- assign has_alt = true -%}
 {%- unless alt_url -%}{%- assign alt_url = ohome -%}{%- assign has_alt = false -%}{%- endunless -%}
 {%- assign t = site.data.ui[lang] -%}
+{%- if lang == 'en' -%}{%- assign svc_pre = '/en/' -%}{%- else -%}{%- assign svc_pre = '/' -%}{%- endif -%}
+{%- capture svc_seo -%}{{ svc_pre }}seo/{%- endcapture -%}{%- capture svc_ads -%}{{ svc_pre }}google-ads/{%- endcapture -%}{%- capture svc_gmc -%}{{ svc_pre }}merchant-center/{%- endcapture -%}{%- capture svc_crm -%}{{ svc_pre }}crm/{%- endcapture -%}
 {%- assign s = site.data.settings -%}

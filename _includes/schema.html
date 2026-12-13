@@ -49,6 +49,39 @@
       }
     }
 {%- endif %}
+{%- if page.layout == 'service' %},
+    {
+      "@type": "Service",
+      "@id": "{{ page.url | absolute_url }}#service",
+      "name": {{ page.title | jsonify }},
+      "serviceType": {{ page.tag | jsonify }},
+      "description": {{ pdesc | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "inLanguage": "{{ lang }}",
+      "provider": { "@id": "{{ '/#org' | absolute_url }}" },
+      "areaServed": ["SA", "AE", "KW", "QA", "BH", "OM", "JO"],
+      "audience": { "@type": "BusinessAudience", "name": {% if lang == 'en' %}"Ecommerce store owners"{% else %}"أصحاب المتاجر الإلكترونية"{% endif %} }{% if page.offers %},
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": {{ page.offer_title | jsonify }},
+        "itemListElement": [
+          {%- for o in page.offers %}
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ o.t | jsonify }}, "description": {{ o.d | jsonify }} } }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ]
+      }{% endif %}
+    }
+{%- if page.faq %},
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for f in page.faq %}
+        { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | strip_html | strip | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+{%- endif %}
+{%- endif %}
 {%- if page.collection == 'posts' %},
     {
       "@type": "BlogPosting",

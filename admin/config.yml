@@ -302,6 +302,124 @@ collections:
     widget: markdown
   editor:
     preview: false
+- name: services_ar
+  label: صفحات الخدمات (عربي)
+  label_singular: صفحة خدمة
+  folder: services/ar
+  create: false
+  delete: false
+  identifier_field: title
+  fields:
+  - { name: title, label: اسم الخدمة (يظهر في مسار التنقل والروابط), widget: string }
+  - { name: ref, label: ref, widget: hidden }
+  - { name: svc, label: svc, widget: hidden }
+  - { name: order, label: order, widget: hidden }
+  - { name: permalink, label: permalink, widget: hidden }
+  - { name: stats_source, label: stats_source, widget: hidden, required: false }
+  - { name: stats_url, label: stats_url, widget: hidden, required: false }
+  - { name: h1, label: العنوان الرئيسي H1, widget: string }
+  - { name: seo_title, label: عنوان السيو (Title), widget: string }
+  - { name: description, label: الوصف (Meta Description), widget: text }
+  - { name: keywords, label: الكلمات المفتاحية, widget: string, required: false }
+  - { name: tag, label: شارة الخدمة, widget: string }
+  - { name: lead, label: النص التعريفي, widget: text }
+  - { name: cta, label: نص الزر, widget: string }
+  - { name: card, label: وصف قصير في بطاقة "خدماتنا الأخرى", widget: string }
+  - name: stats
+    label: الأرقام
+    widget: list
+    required: false
+    fields:
+    - { name: n, label: الرقم, widget: string }
+    - { name: d, label: الوصف, widget: string }
+  - { name: offer_title, label: عنوان قسم ما نقدمه, widget: string }
+  - { name: offer_lead, label: نص قسم ما نقدمه, widget: text, required: false }
+  - name: offers
+    label: بطاقات ما نقدمه
+    widget: list
+    fields:
+    - { name: t, label: العنوان, widget: string }
+    - { name: d, label: الوصف, widget: text }
+    - { name: items, label: النقاط, widget: list, required: false }
+  - { name: results_title, label: عنوان قسم النتائج, widget: string, required: false }
+  - { name: results_lead, label: نص قسم النتائج, widget: text, required: false }
+  - { name: results_points, label: نقاط النتائج, widget: list, required: false }
+  - { name: process_title, label: عنوان مراحل العمل, widget: string }
+  - name: process
+    label: مراحل العمل
+    widget: list
+    fields:
+    - { name: t, label: العنوان, widget: string }
+    - { name: d, label: الوصف, widget: text }
+  - name: faq
+    label: الأسئلة الشائعة
+    widget: list
+    fields:
+    - { name: q, label: السؤال, widget: string }
+    - { name: a, label: الجواب, widget: text }
+  - { name: last_modified_at, label: تاريخ آخر تحديث, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+  - { name: body, label: شرح الخدمة (مقالة), widget: markdown }
+  editor:
+    preview: false
+- name: services_en
+  label: Service pages (English)
+  label_singular: Service page
+  folder: services/en
+  create: false
+  delete: false
+  identifier_field: title
+  fields:
+  - { name: title, label: Service name (breadcrumb and links), widget: string }
+  - { name: ref, label: ref, widget: hidden }
+  - { name: svc, label: svc, widget: hidden }
+  - { name: order, label: order, widget: hidden }
+  - { name: permalink, label: permalink, widget: hidden }
+  - { name: stats_source, label: stats_source, widget: hidden, required: false }
+  - { name: stats_url, label: stats_url, widget: hidden, required: false }
+  - { name: h1, label: Main heading (H1), widget: string }
+  - { name: seo_title, label: SEO title, widget: string }
+  - { name: description, label: Meta description, widget: text }
+  - { name: keywords, label: Keywords, widget: string, required: false }
+  - { name: tag, label: Service badge, widget: string }
+  - { name: lead, label: Intro text, widget: text }
+  - { name: cta, label: Button text, widget: string }
+  - { name: card, label: Short text for the related-services card, widget: string }
+  - name: stats
+    label: Numbers
+    widget: list
+    required: false
+    fields:
+    - { name: n, label: Number, widget: string }
+    - { name: d, label: Description, widget: string }
+  - { name: offer_title, label: Offer section title, widget: string }
+  - { name: offer_lead, label: Offer section text, widget: text, required: false }
+  - name: offers
+    label: Offer cards
+    widget: list
+    fields:
+    - { name: t, label: Title, widget: string }
+    - { name: d, label: Description, widget: text }
+    - { name: items, label: Bullet points, widget: list, required: false }
+  - { name: results_title, label: Results section title, widget: string, required: false }
+  - { name: results_lead, label: Results section text, widget: text, required: false }
+  - { name: results_points, label: Result points, widget: list, required: false }
+  - { name: process_title, label: Process title, widget: string }
+  - name: process
+    label: Process steps
+    widget: list
+    fields:
+    - { name: t, label: Title, widget: string }
+    - { name: d, label: Description, widget: text }
+  - name: faq
+    label: FAQ
+    widget: list
+    fields:
+    - { name: q, label: Question, widget: string }
+    - { name: a, label: Answer, widget: text }
+  - { name: last_modified_at, label: Last updated, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+  - { name: body, label: Service article, widget: markdown }
+  editor:
+    preview: false
 - name: settings
   label: الإعدادات والسيو ونصوص الرئيسية
   editor:
@@ -1425,6 +1543,18 @@ collections:
       - name: notfound_text
         label: notfound_text
         widget: string
+      - name: sp_wa
+        label: sp_wa
+        widget: string
+      - name: sp_note
+        label: sp_note
+        widget: string
+      - name: sp_related
+        label: sp_related
+        widget: string
+      - name: learn_more
+        label: learn_more
+        widget: string
     - name: en
       label: English
       widget: object
@@ -1573,4 +1703,16 @@ collections:
         widget: string
       - name: notfound_text
         label: notfound_text
+        widget: string
+      - name: sp_wa
+        label: sp_wa
+        widget: string
+      - name: sp_note
+        label: sp_note
+        widget: string
+      - name: sp_related
+        label: sp_related
+        widget: string
+      - name: learn_more
+        label: learn_more
         widget: string

@@ -25,5 +25,9 @@ defaults:
     values: { layout: page, lang: ar }
   - scope: { path: "pages/en" }
     values: { layout: page, lang: en }
+  - scope: { path: "services/ar" }
+    values: { layout: service, lang: ar }
+  - scope: { path: "services/en" }
+    values: { layout: service, lang: en }
   - scope: { path: "" }
     values: { lang: ar }
