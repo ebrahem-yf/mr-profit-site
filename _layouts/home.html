@@ -168,7 +168,6 @@ layout: default
       </ul>
     </div>
     <form class="audit-form" id="audit-form" novalidate
-      data-endpoint="{% if s.formsubmit_id != '' %}https://formsubmit.co/ajax/{{ s.formsubmit_id }}{% endif %}"
       data-w3key="{{ s.web3forms_key }}"
       data-v-required="{{ h.form.v_required }}" data-v-email="{{ h.form.v_email }}" data-v-phone="{{ h.form.v_phone }}" data-v-url="{{ h.form.v_url }}" data-v-short="{{ h.form.v_short }}" data-v-select="{{ h.form.v_select }}"
       data-sending="{{ h.form.sending }}" data-err="{{ h.form.err }}" data-wait="{{ h.form.wait }}">

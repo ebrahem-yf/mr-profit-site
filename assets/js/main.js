@@ -183,36 +183,24 @@
       var last = parseInt(sessionStorage.getItem(KEY) || '0', 10);
       if (Date.now() - last < 60000) { alertEl.textContent = ds.wait; return; }
 
-      // Web3Forms when an access key is set, otherwise FormSubmit
       var w3key = ds.w3key || '';
-      var endpoint = w3key ? 'https://api.web3forms.com/submit' : ds.endpoint;
-      if (w3key ? !/^[A-Za-z0-9-]{20,64}$/.test(w3key)
-                : (!endpoint || !/^https:\/\/formsubmit\.co\/ajax\/[A-Za-z0-9@._-]+$/.test(endpoint))) { alertEl.textContent = ds.err; return; }
+      var endpoint = 'https://api.web3forms.com/submit';
+      if (!/^[A-Za-z0-9-]{20,64}$/.test(w3key)) { alertEl.textContent = ds.err; return; }
 
+      var subject = root.lang === 'en' ? 'Free audit request | mr-profit.net' : 'طلب تدقيق مجاني | mr-profit.net';
       var payload = {
+        access_key: w3key,
+        subject: subject,
+        from_name: 'mr-profit.net',
+        botcheck: false,
         name: form.elements.name.value.trim().slice(0, 80),
         email: form.elements.email.value.trim().slice(0, 120),
         whatsapp: form.elements.whatsapp.value.trim().slice(0, 20),
         website: form.elements.website.value.trim().slice(0, 200),
         monthly_sales: form.elements.sales.value.slice(0, 40),
         problem: form.elements.problem.value.trim().slice(0, 1200),
-        language: root.lang,
-        _subject: 'طلب تدقيق مجاني | mr-profit.net',
-        _template: 'table',
-        _captcha: 'false',
-        _honey: ''
+        language: root.lang
       };
-      if (w3key) {
-        payload = {
-          access_key: w3key,
-          subject: payload._subject,
-          from_name: 'mr-profit.net',
-          botcheck: false,
-          name: payload.name, email: payload.email, whatsapp: payload.whatsapp,
-          website: payload.website, monthly_sales: payload.monthly_sales,
-          problem: payload.problem, language: payload.language
-        };
-      }
       btn.disabled = true; btn.textContent = ds.sending;
       var ctrl = 'AbortController' in window ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
@@ -224,8 +212,8 @@
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
           if (!r.ok || j.success === false || j.success === 'false') {
-            // FormSubmit explains the refusal here (e.g. the form still needs activation)
-            if (window.console && j.message) console.warn('FormSubmit:', j.message);
+            // Web3Forms explains the refusal here (e.g. an invalid key)
+            if (window.console && j.message) console.warn('Web3Forms:', j.message);
             throw new Error('send');
           }
         });

@@ -329,12 +329,8 @@ collections:
     - name: instagram
       label: رابط إنستغرام
       widget: string
-    - name: formsubmit_id
-      label: معرّف FormSubmit العشوائي
-      widget: string
-      required: false
     - name: web3forms_key
-      label: مفتاح Web3Forms (إن وُجد يُستخدم بدل FormSubmit)
+      label: مفتاح Web3Forms (نموذج طلب التدقيق)
       widget: string
       required: false
     - name: hours_ar
