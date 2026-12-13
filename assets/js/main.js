@@ -209,7 +209,11 @@
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok || j.success === false || j.success === 'false') throw new Error('send');
+          if (!r.ok || j.success === false || j.success === 'false') {
+            // FormSubmit explains the refusal here (e.g. the form still needs activation)
+            if (window.console && j.message) console.warn('FormSubmit:', j.message);
+            throw new Error('send');
+          }
         });
       }).then(function () {
         sessionStorage.setItem(KEY, String(Date.now()));
