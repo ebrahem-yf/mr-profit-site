@@ -26,6 +26,7 @@
 | `_data/platforms.yml` | شعارات المنصات |
 | `_posts/ar`, `_posts/en` | مقالات المدونة |
 | `pages/ar`, `pages/en` | الصفحات والسياسات |
+| `services/ar`, `services/en` | صفحات الخدمات: خدمات السيو (/seo/)، إعلانات Google (/google-ads/)، Merchant Center (/merchant-center/)، CRM (/crm/) |
 | `admin/` | لوحة التحكم (Sveltia CMS) |
 
 ## الحماية
