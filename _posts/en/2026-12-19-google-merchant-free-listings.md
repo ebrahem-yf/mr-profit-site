@@ -7,6 +7,7 @@ keywords: "Google Merchant Center free listings, free product listings Google, s
 category_label: "Merchant Center"
 image: /assets/img/uploads/google-merchant-free-listings-cover.webp
 image_alt: "A product appearing for free in Google Search, Google Images and the Shopping tab through Google Merchant Center free listings"
+last_modified_at: 2026-12-20
 ref: post-gmc-free-listings
 date: 2026-12-19 10:00:00 +0300
 faq:
@@ -157,9 +158,9 @@ Here's the contradiction that confuses many people. Some stores settle for free 
 
 Free listings bring you orders without click costs, keep working even on days when you pause your ad budget or it runs out before the day ends, and tell you which products people are actually interested in. Ads take the products that have proven themselves and push them into bigger placements. We covered the paid side in detail in [Google Shopping ads through Merchant Center](/en/blog/google-shopping-ads-merchant-center/).
 
-## A store's story: the first order that cost nothing
+## Illustrative example: the first order that cost nothing
 
-A pattern we see often, told without names.
+*An illustrative composite scenario to explain the idea, not the story of a specific real client. The details are hypothetical; the steps are based on the Google guidelines cited in this article.*
 
 The owner of a small sewing supplies store relied entirely on Instagram. Every order came after a post or a paid ad, and every week without content was a week without sales. She had heard of Google Merchant Center, but assumed it was for big stores with big budgets.
 
