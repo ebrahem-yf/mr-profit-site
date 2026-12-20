@@ -7,6 +7,7 @@ keywords: "Merchant Center misrepresentation, Google Merchant Center misrepresen
 category_label: "Merchant Center"
 image: /assets/img/uploads/merchant-center-misrepresentation-cover.webp
 image_alt: "An online store page examined under a magnifying glass for causes of misrepresentation in Google Merchant Center"
+last_modified_at: 2026-12-20
 ref: post-gmc-misrepresentation
 date: 2026-12-15 10:00:00 +0300
 faq:
@@ -54,11 +55,11 @@ Google divides misrepresentation violations into six categories, and stresses th
 | Manipulated media | Images or video deceptively edited on public topics | Warning at least 7 days before |
 | Unreliable claims | Miracle cures, or claims that contradict scientific consensus | Warning at least 7 days before |
 
-In stores across the Arab world, we see the first, third and fourth categories far more than the others. The second and fifth rarely concern an ordinary store.
+For an ordinary online store, the first, third and fourth categories are the most relevant. The second and fifth rarely concern an ordinary store.
 
 <img src="/assets/img/uploads/merchant-center-misrepresentation-categories.webp" alt="The six categories of misrepresentation in Google Merchant Center, and which lead to immediate suspension and which come with a warning" width="1200" height="675" loading="lazy" decoding="async">
 
-## Misrepresentation signs we see again and again
+## Common signs of misrepresentation in online stores
 
 Merchant Center policy is written in general language, but applying it to a store in Riyadh or Dubai shows up in very specific details. These are the most common:
 
@@ -166,9 +167,9 @@ When you've finished checking and fixing, don't click the review button straight
 
 Then request a review and write down exactly what you changed. Remember that account reviews usually take 7 business days according to Google, and that repeated requests without real fixes can put you into a waiting period. We covered the review steps and what happens after a rejection in [why Google Merchant Center suspends accounts](/en/blog/merchant-center-suspension/), and our next article is dedicated entirely to [getting a suspended account back and writing the review request](/en/blog/merchant-center-reinstatement/).
 
-## A store's story: the discount that cost a whole season
+## Illustrative example: the discount that cost a whole season
 
-We tell a recurring pattern here, without any names.
+*An illustrative composite scenario to explain the idea, not the story of a specific real client. The details are hypothetical; the steps are based on the Google guidelines cited in this article.*
 
 A young perfume store has its first real success through Merchant Center. Free listings bring daily orders, and the ads are working. To push conversion even higher, the owner adds a "50% off for a limited time" banner to every product, with a countdown timer.
 

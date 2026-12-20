@@ -7,6 +7,7 @@ keywords: "Google Merchant Center feed errors, product feed errors, Merchant Cen
 category_label: "Merchant Center"
 image: /assets/img/uploads/google-merchant-feed-errors-cover.webp
 image_alt: "A Google Merchant Center product feed table showing a product disapproved because its price doesn't match the product page"
+last_modified_at: 2026-12-20
 ref: post-gmc-feed-errors
 date: 2026-12-17 10:00:00 +0300
 faq:
@@ -178,9 +179,9 @@ A feed that sells goes beyond the minimum:
 - **A description that answers questions:** material, size, use and contents, in the store's own language.
 - **Completed optional attributes:** color, size and material help Google match your product with more specific searches.
 
-## A store's story: 300 products disapproved overnight
+## Illustrative example: 300 products disapproved overnight
 
-A pattern we see often, told without names.
+*An illustrative composite scenario to explain the idea, not the story of a specific real client. The details are hypothetical; the steps are based on the Google guidelines cited in this article.*
 
 A home goods store launches its White Friday sale at midnight. The owner changes the prices in the store and goes to bed satisfied. In the morning, hundreds of products are "not approved" for price mismatch, on the most important sales day of the year.
 

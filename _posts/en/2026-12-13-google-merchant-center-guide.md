@@ -7,6 +7,7 @@ keywords: "Google Merchant Center, Merchant Center guide, Merchant Center accoun
 category_label: "Merchant Center"
 image: /assets/img/uploads/google-merchant-center-guide-cover.webp
 image_alt: "A product card showing in Google search results with price and rating after the store was connected to Google Merchant Center"
+last_modified_at: 2026-12-20
 ref: post-gmc-guide
 date: 2026-12-13 18:00:00 +0300
 faq:
@@ -161,9 +162,9 @@ If the file says the price is 199 riyals and the product page shows 249, the pro
 
 A shopper who clicks your ad and then waits for a page that won't load is a click you paid for with nothing to show. And a product page that doesn't work can get the product itself disapproved. That's why we always connect Merchant Center with store speed, as we explained in [product page speed and Google Merchant Center](/en/blog/store-speed-seo/).
 
-## A real-world example: how a store goes through the whole curve
+## Illustrative example: how a store goes through the whole curve
 
-This scenario comes up often with store owners, and we tell it here in general terms without details about anyone.
+*An illustrative composite scenario to explain the idea, not the story of a specific real client. The details are hypothetical; the steps are based on the Google guidelines cited in this article.*
 
 The owner of a small perfume store connects it to Merchant Center, and within days the products start showing in free listings. The first orders from Google arrive without spending anything, so the owner gets excited and launches a Shopping campaign with a bigger budget.
 

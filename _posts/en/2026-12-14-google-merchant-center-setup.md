@@ -7,6 +7,7 @@ keywords: "create Google Merchant Center account, Google Merchant Center setup, 
 category_label: "Merchant Center"
 image: /assets/img/uploads/google-merchant-center-setup-cover.webp
 image_alt: "Steps to create a Google Merchant Center account, from business details to uploading products, in a simple interface"
+last_modified_at: 2026-12-20
 ref: post-gmc-setup
 date: 2026-12-14 10:00:00 +0300
 faq:
@@ -28,7 +29,7 @@ That's why it isn't enough to just "open the account". You need to open it corre
 
 ## Before creating a Merchant Center account: prepare this list
 
-Most problems we see in new accounts don't start inside Merchant Center, they start before it. The store owner gets excited, signs up in fifteen minutes, then finds out days later that products are disapproved because the returns page doesn't exist or the contact number doesn't work.
+Many problems in new accounts don't start inside Merchant Center, they start before it. The store owner gets excited, signs up in fifteen minutes, then finds out days later that products are disapproved because the returns page doesn't exist or the contact number doesn't work.
 
 Prepare these things first:
 
@@ -194,9 +195,9 @@ Before you click the add button, go through these questions honestly. Every "no"
 
 If you answered yes to all of the above, you're starting stronger than most stores that open their accounts in a hurry.
 
-## A store's story: from first-day excitement to a stable account
+## Illustrative example: from first-day excitement to a stable account
 
-This is a scenario we see often, told without names.
+*An illustrative composite scenario to explain the idea, not the story of a specific real client. The details are hypothetical; the steps are based on the Google guidelines cited in this article.*
 
 The owner of a skincare store finally decides to open a Merchant Center account after seeing competitors appear with images and prices on Google. She signs up in the evening, connects the store and uploads more than two hundred products at once. She goes to sleep imagining the morning's orders.
 

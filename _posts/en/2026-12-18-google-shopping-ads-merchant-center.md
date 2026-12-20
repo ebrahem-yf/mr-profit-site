@@ -7,6 +7,7 @@ keywords: "Google Shopping ads, Merchant Center Google Ads link, Performance Max
 category_label: "Merchant Center"
 image: /assets/img/uploads/google-shopping-ads-merchant-center-cover.webp
 image_alt: "Google Shopping ads showing product images and prices in search results after linking Merchant Center to a Google Ads account"
+last_modified_at: 2026-12-20
 ref: post-gmc-shopping-ads
 date: 2026-12-18 10:00:00 +0300
 faq:
@@ -156,9 +157,9 @@ Here's a paradox that keeps coming up. Successful ads bring more visitors, and m
 
 In other words: ads don't fix a store, they amplify what's in it. A good store earns more, and a weak store loses faster. That's why the three steps at the start of this article are a requirement, not an option.
 
-## A store's story: the budget that went to one product
+## Illustrative example: the budget that went to one product
 
-A pattern we see often, told without names.
+*An illustrative composite scenario to explain the idea, not the story of a specific real client. The details are hypothetical; the steps are based on the Google guidelines cited in this article.*
 
 A small electronics store launches its first Performance Max campaign on all its products with a modest daily budget. After two weeks, the numbers in Google Ads look encouraging: thousands of impressions and hundreds of clicks. But orders are very few, and the budget runs out every day.
 
