@@ -51,6 +51,8 @@ ar:
       - "إنشاء الحساب وربطه بالمتجر من الصفر"
     proof: "تاجر عربي حلّينا مشاكل Google Merchant Center لديهم"
     offer: "فحص مجاني لحساب Merchant Center"
+    guide: "اقرأ دليل جوجل ميرشنت للمتاجر العربية"
+    guide_url: "/blog/google-merchant-center-guide/"
     st_before: "موقوف"
     st_after: "نشط"
     st_label: "حالة الحساب"
