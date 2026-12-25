@@ -5,6 +5,7 @@ description: "The most common reasons Merchant Center accounts get suspended, an
 keywords: "Merchant Center suspension, misrepresentation policy, Google Shopping suspended, Merchant Center fix"
 category_label: "Merchant Center"
 ref: post-gmc-suspension
+last_modified_at: 2026-12-25
 date: 2026-12-08 10:00:00 +0300
 ---
 
@@ -40,11 +41,9 @@ Google checks that customers can actually complete a purchase. Check that:
 
 Some products are prohibited or restricted in Shopping ads, such as certain supplements, medical products, weapons and counterfeit goods. Review the [Google Shopping policies](https://support.google.com/merchants/answer/6149970){:target="_blank" rel="noopener noreferrer"} before uploading products.
 
-## How to request a review properly
+## After the fix: requesting a review
 
-- **Don't request a review until everything is fixed.** Review requests are limited, and each rejection can extend the wait.
-- Go through the whole store as if you were a new visitor.
-- In the review request, state exactly what you changed.
+Don't request a review until every cause above is fixed, because review requests are limited and a rejection can extend the wait. When you're ready, follow our step-by-step guide to [reinstating a suspended Merchant Center account](/en/blog/merchant-center-reinstatement/): where the button is, when to choose "I fixed the issue" or "I disagree", and the cool-down period.
 
 ## The bottom line
 

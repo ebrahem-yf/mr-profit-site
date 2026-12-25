@@ -1,13 +1,13 @@
 ---
 slug: merchant-center-reinstatement
 title: "Getting a suspended Google Merchant Center account back: how to request a review and succeed the first time"
-seo_title: "Google Merchant Center Reinstatement: How to Request a Review or Appeal Correctly"
+seo_title: "Merchant Center Reinstatement: Request a Review Yourself, Step by Step"
 description: "Steps to reinstate a suspended Google Merchant Center account: when to choose \"I fixed the issue\" and when to appeal, merchant verification, review time and the cool-down period. Read this before you click the review button."
 keywords: "Merchant Center reinstatement, Merchant Center request review, suspended Merchant Center account, Merchant Center appeal, Merchant Center cool down"
 category_label: "Merchant Center"
 image: /assets/img/uploads/merchant-center-reinstatement-cover.webp
 image_alt: "The request review button in Google Merchant Center after fixing the causes of an account suspension"
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-25
 ref: post-gmc-reinstatement
 date: 2026-12-16 10:00:00 +0300
 faq:
@@ -25,7 +25,7 @@ faq:
 
 **Reinstating a Google Merchant Center account** is done from inside Merchant Center itself: open Products, then the "Needs attention" tab, then setup and policy issues, choose either "I fixed the issue" or "I disagree with the issue", then request a review. But success doesn't come from clicking the button. It comes from what you do before it, because failed requests can put you into a cool-down period nobody can shorten.
 
-In earlier articles we explained [why Google Merchant Center suspends accounts](/en/blog/merchant-center-suspension/), and went into detail on the most common one, [the misrepresentation policy](/en/blog/merchant-center-misrepresentation/). This article picks up where they leave off: you've fixed your store, and now you want your account back.
+In earlier articles we explained [why Google Merchant Center suspends accounts](/en/blog/merchant-center-suspension/), and went into detail on the most common one, [the misrepresentation policy](/en/blog/merchant-center-misrepresentation/). This article picks up where they leave off: you've fixed your store, and now you want your account back. It's written for store owners who want to handle the review themselves; if you'd rather hand the case to specialists, see our [Merchant Center fix service](/en/merchant-center/).
 
 ## Before reinstating your account: know exactly where you stand
 
