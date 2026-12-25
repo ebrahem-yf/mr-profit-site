@@ -104,6 +104,8 @@ layout: default
       </ul>
       <a class="btn btn-navy" href="#audit" data-topic="gmc">{{ h.gmc.offer }}</a>
       <a class="sp-more" href="{{ svc_gmc }}">{{ t.learn_more }}: {{ h.gmc.name }}</a>
+      {%- if h.gmc.guide and h.gmc.guide != "" %}
+      <a class="sp-more" href="{{ h.gmc.guide_url | relative_url }}">{{ h.gmc.guide }}</a>{% endif %}
     </div>
     {% include proof.html key='gmc' %}
   </div>
