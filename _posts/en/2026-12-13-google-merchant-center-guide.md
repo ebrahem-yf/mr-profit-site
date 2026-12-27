@@ -85,7 +85,7 @@ Before signing up, prepare this list. Many disapprovals start with a small gap i
 5. **A business address and phone number**, and you'll be asked to confirm the number with a code.
 6. **Shipping settings:** the countries you ship to, the cost and the delivery time.
 
-If you want an example of clear, easy-to-find contact details, see how we laid out the [Mr Profit contact page](/en/contact/): phone, WhatsApp and working hours in one place.
+If you want an example of clear, easy-to-find contact details, see how we laid out the [Mr Profit contact page](/en/contact/): phone, WhatsApp, email and working hours in one place.
 
 > A tip from the field: open your store on a phone that has never visited it and act like a new visitor. Can you find the contact number and return policy within seconds? If you can't, a Google reviewer won't either.
 

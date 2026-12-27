@@ -444,6 +444,9 @@ collections:
     - name: whatsapp
       label: رقم واتساب (بدون + أو مسافات)
       widget: string
+    - name: email
+      label: إيميل التواصل
+      widget: string
     - name: instagram
       label: رابط إنستغرام
       widget: string
@@ -1486,6 +1489,9 @@ collections:
       - name: phone
         label: رقم الهاتف
         widget: string
+      - name: email
+        label: email
+        widget: string
       - name: hours
         label: hours
         widget: string
@@ -1646,6 +1652,9 @@ collections:
         widget: string
       - name: phone
         label: رقم الهاتف
+        widget: string
+      - name: email
+        label: email
         widget: string
       - name: hours
         label: hours
