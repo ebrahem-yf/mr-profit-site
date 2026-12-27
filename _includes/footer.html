@@ -23,9 +23,8 @@
     </nav>
     <div class="foot-col">
       <h2>{{ t.footer_reach }}</h2>
-      <a class="foot-mail" href="mailto:{{ s.email }}" aria-label="{{ t.email }}: {{ s.email }}">{% include ic-mail.svg %}<span dir="ltr">{{ s.email }}</span></a>
       <div class="foot-social">
-        <a class="btn btn-wa" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener noreferrer">{% include ic-whatsapp.svg %}{{ t.whatsapp }}</a>
+        <a class="btn btn-mail" href="mailto:{{ s.email }}" aria-label="{{ t.email }}: {{ s.email }}">{% include ic-mail.svg %}<span dir="ltr">{{ s.email }}</span></a>
         <a class="btn btn-ig-dark" href="{{ s.instagram }}" target="_blank" rel="noopener noreferrer">{% include ic-instagram.svg %}{{ t.instagram }}</a>
       </div>
     </div>
