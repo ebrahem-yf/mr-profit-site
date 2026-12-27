@@ -6,7 +6,7 @@ permalink: /en/terms/
 in_footer: true
 order: 3
 description: "Terms and conditions for using the Mr Profit website and engaging our SEO, Google Ads, Merchant Center and CRM services."
-updated: 2026-12-10
+updated: 2026-12-27
 ---
 
 These terms govern your use of mr-profit.net and any engagement with **Mr Profit**. By using the site or requesting our services, you agree to them.
@@ -62,7 +62,7 @@ All text, design and the MRP logo on this site belong to Mr Profit. Platform tra
 
 ## Resolving disputes
 
-We aim to resolve any disagreement amicably through direct contact. If you have feedback or a complaint, reach us through our [contact page](/en/contact/).
+We aim to resolve any disagreement amicably through direct contact. If you have feedback or a complaint, email [hello@mr-profit.net](mailto:hello@mr-profit.net) or reach us through our [contact page](/en/contact/).
 
 ## Changes
 

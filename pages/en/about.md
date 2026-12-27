@@ -7,7 +7,7 @@ in_footer: true
 order: 1
 description: "Mr Profit is a digital marketing agency that grows online store sales through SEO, Google Ads, Merchant Center and CRM, with 7 years of experience and 200+ stores."
 intro: "A digital marketing agency for online stores. We measure our work in sales, not clicks."
-updated: 2026-12-10
+updated: 2026-12-27
 ---
 
 ## Our story
@@ -43,4 +43,4 @@ updated: 2026-12-10
 
 ## Get in touch
 
-For questions or a free audit, visit our [contact page](/en/contact/) or message us on [WhatsApp](https://wa.me/963993809946){:target="_blank" rel="noopener noreferrer"}.
+For questions or a free audit, visit our [contact page](/en/contact/), email [hello@mr-profit.net](mailto:hello@mr-profit.net), or message us on [WhatsApp](https://wa.me/963993809946){:target="_blank" rel="noopener noreferrer"}.

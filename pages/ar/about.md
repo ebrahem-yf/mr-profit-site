@@ -7,7 +7,7 @@ in_footer: true
 order: 1
 description: "مستر بروفيت وكالة تسويق رقمي متخصصة في زيادة مبيعات المتاجر الإلكترونية عبر السيو وإعلانات Google وMerchant Center وأنظمة CRM، بخبرة 7 سنوات وأكثر من 200 متجر."
 intro: "وكالة تسويق رقمي متخصصة في المتاجر الإلكترونية. نقيس عملنا بالمبيعات، لا بعدد النقرات."
-updated: 2026-12-10
+updated: 2026-12-27
 ---
 
 ## قصتنا
@@ -43,4 +43,4 @@ updated: 2026-12-10
 
 ## تواصل معنا
 
-للاستفسارات أو لطلب تدقيق مجاني، زر [صفحة التواصل](/contact/) أو راسلنا على [واتساب](https://wa.me/963993809946){:target="_blank" rel="noopener noreferrer"}.
+للاستفسارات أو لطلب تدقيق مجاني، زر [صفحة التواصل](/contact/) أو راسلنا على [hello@mr-profit.net](mailto:hello@mr-profit.net) أو على [واتساب](https://wa.me/963993809946){:target="_blank" rel="noopener noreferrer"}.

@@ -13,10 +13,12 @@
       "url": {{ '/' | absolute_url | jsonify }},
       "logo": {{ '/assets/img/logo-512.png' | absolute_url | jsonify }},
       "telephone": {{ s.phone | jsonify }},
+      "email": {{ s.email | jsonify }},
       "sameAs": [{{ s.instagram | jsonify }}],
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": {{ s.phone | jsonify }},
+        "email": {{ s.email | jsonify }},
         "contactType": "customer service",
         "availableLanguage": ["ar", "en"]
       }
@@ -37,6 +39,7 @@
       "url": {{ home_url | absolute_url | jsonify }},
       "image": {{ '/assets/img/og.png' | absolute_url | jsonify }},
       "telephone": {{ s.phone | jsonify }},
+      "email": {{ s.email | jsonify }},
       "areaServed": ["SA", "AE", "KW", "QA", "BH", "OM", "JO"],
       "parentOrganization": { "@id": "{{ '/#org' | absolute_url }}" },
       "hasOfferCatalog": {

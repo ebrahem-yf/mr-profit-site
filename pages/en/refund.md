@@ -6,7 +6,7 @@ permalink: /en/refund-policy/
 in_footer: true
 order: 5
 description: "Mr Profit's refund and cancellation policy: when you can get a refund, how to cancel a monthly retainer, and how long it takes."
-updated: 2026-12-10
+updated: 2026-12-27
 ---
 
 Our services are digital and involve no physical products, so exchanges and returns in the usual sense don't apply. This policy explains when you can get your money back and how to cancel a service.
@@ -36,6 +36,6 @@ Reinstating a Merchant Center account or approving products is Google's decision
 
 ## How to request a refund or cancellation
 
-1. Message us through our [contact page](/en/contact/) with your name, store URL and the reason for your request.
+1. Email [hello@mr-profit.net](mailto:hello@mr-profit.net) or message us through our [contact page](/en/contact/) with your name, store URL and the reason for your request.
 2. We review it and reply within **5 business days**.
 3. Once approved, the refund is sent to the original payment method within **14 days**. The time it takes to appear may vary by bank or payment provider.

@@ -6,7 +6,7 @@ permalink: /en/privacy-policy/
 in_footer: true
 order: 4
 description: "Mr Profit's privacy policy: what data we collect through the contact form, why, who we share it with, and how to ask for it to be corrected or deleted."
-updated: 2026-12-13
+updated: 2026-12-27
 ---
 
 This policy explains how **Mr Profit** handles your personal data when you use mr-profit.net or contact us. By using the site, you agree to it.
@@ -16,7 +16,7 @@ This policy explains how **Mr Profit** handles your personal data when you use m
 Apart from the usage statistics and analytics described under "Cookies and analytics", we only collect data you give us yourself, when you:
 
 - **Fill in the audit request form:** name, email, WhatsApp number, store URL, and a description of your problem.
-- **Contact us on WhatsApp, by phone or on Instagram:** what you send us in the conversation.
+- **Contact us on WhatsApp, by phone, by email or on Instagram:** what you send us in the conversation or message.
 - **Work with us:** billing details and the access you grant to your accounts (such as Google Ads, Merchant Center, Search Console and your store admin).
 
 ## Cookies and analytics
@@ -59,7 +59,7 @@ We keep contact requests for up to 24 months, and client data for the duration o
 
 ## Your rights
 
-You can ask to access, correct or delete your data, or ask us to stop contacting you. Send your request through our [contact page](/en/contact/) and we'll reply within 7 business days.
+You can ask to access, correct or delete your data, or ask us to stop contacting you. Send your request to [hello@mr-profit.net](mailto:hello@mr-profit.net) or through our [contact page](/en/contact/) and we'll reply within 7 business days.
 
 ## Data security
 
