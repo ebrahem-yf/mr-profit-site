@@ -76,9 +76,9 @@ Google measures experience with three metrics called Core Web Vitals. Each answe
 
 | Metric | The shopper's question | Good | Poor |
 |---|---|---|---|
-| LCP (Largest Contentful Paint) | Can I see the product yet? | 2.5 seconds or less | Over 4 seconds |
-| INP (Interaction to Next Paint) | Did my tap work? | 200 milliseconds or less | Over 500 milliseconds |
-| CLS (Cumulative Layout Shift) | Why did the page jump? | 0.1 or less | Over 0.25 |
+| LCP (Largest Contentful Paint) | Can I see the product yet? | Up to 2.5 s | Over 4 s |
+| INP (Interaction to Next Paint) | Did my tap work? | Up to 200 ms | Over 500 ms |
+| CLS (Cumulative Layout Shift) | Why did the page jump? | Up to 0.1 | Over 0.25 |
 
 Anything between the two columns needs improvement. The same limits apply to mobile and desktop.
 
