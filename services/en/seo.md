@@ -5,12 +5,12 @@ ref: svc-seo
 svc: seo
 order: 1
 permalink: /en/seo/
-seo_title: "Ecommerce SEO Services for Shopify, Salla & Zid Stores | Mr Profit"
-description: "Ecommerce SEO for online stores in Saudi Arabia and the Gulf: technical SEO, content SEO and storefront speed and mobile optimization on Shopify, Salla, Zid and WooCommerce. Get a free SEO audit."
-keywords: "ecommerce SEO, ecommerce SEO services, online store SEO, Shopify SEO, Salla SEO, technical SEO, SEO agency Saudi Arabia"
-last_modified_at: 2026-12-13
+seo_title: "Ecommerce SEO Agency & Services | Shopify, Salla, Zid"
+description: "Ecommerce SEO services for stores on Shopify, Salla, Zid and WooCommerce: technical SEO, content, and mobile speed. Get a free SEO audit."
+keywords: "ecommerce SEO agency, ecommerce SEO services, ecommerce SEO, Shopify SEO services, Shopify SEO agency, Salla SEO, Zid SEO, technical SEO"
+last_modified_at: 2027-01-02
 tag: "SEO"
-h1: "Ecommerce SEO: Google traffic that turns into sales"
+h1: "Ecommerce SEO services that turn Google traffic into sales"
 lead: "We grow your store's visibility on Google for the searches ready-to-buy customers make, and we tune your store's speed and mobile experience so visits turn into orders."
 cta: "Get a free SEO audit"
 stats:
@@ -83,8 +83,24 @@ Most online purchases start with a Google search. When a customer types a produc
 
 Every platform has its limits. On **Salla** and **Zid** we work on page titles and descriptions, product URLs, category copy and CSS storefront improvements. On **Shopify** and **WooCommerce** we can go deeper into themes and structured data. In every case we work inside your current platform.
 
+## What our ecommerce SEO services cover each month
+
+Hiring an ecommerce SEO agency should mean steady work on your store, not a one-off report. This is what repeats every month:
+
+| Work | Why we do it |
+|---|---|
+| Search Console review | Find pages that dropped or were never indexed, and the reason |
+| Category and product keywords | Give each page one clear search to win, so two pages never compete |
+| Updates to existing pages | Lift pages close to page one before writing new ones |
+| Mobile speed check | Catch a new app or banner that slowed your selling pages |
+| Plain-language report | What changed in clicks and orders, and next month's priority |
+
+## Shopify SEO services: where we start
+
+Shopify handles hosting and a good part of the technical base, so the gains are usually elsewhere: thin collection pages, the same product reachable at several URLs, default titles, and apps that slow the product page. We fix those in the theme and the content, then move to new pages. For the basics before you hire anyone, read our [complete SEO guide](/en/blog/seo-guide/).
+
 ## SEO and Merchant Center work together
 
 A big share of a store's visibility on Google now comes from shopping results and free listings in [Google Merchant Center](/en/merchant-center/). So we review your product feed and store pages together, because the same issues, such as a missing return policy or mismatched prices, hurt organic rankings and get products disapproved. If you want faster results while SEO builds up, we can support your key pages with [Google Ads campaigns](/en/google-ads/).
 
-Read also: [Store speed and SEO: five changes that lift rankings and sales together](/en/blog/store-speed-seo/).
+Read also: [Ecommerce site speed: how to make your store faster and sell more](/en/blog/store-speed-seo/).

@@ -5,12 +5,12 @@ ref: svc-crm
 svc: crm
 order: 4
 permalink: /en/crm/
-seo_title: "Ecommerce CRM & Retention Marketing | WhatsApp, Email & SMS Flows"
-description: "We build ecommerce CRM systems that market to your past customers by WhatsApp, email and SMS: abandoned cart, post-purchase and win-back flows that raise repeat purchases and customer lifetime value."
-keywords: "ecommerce CRM, CRM for online stores, retention marketing, WhatsApp marketing for stores, abandoned cart recovery, customer lifetime value, repeat purchase"
-last_modified_at: 2026-12-13
+seo_title: "Ecommerce CRM & Retention Marketing Agency | Mr Profit"
+description: "CRM for ecommerce stores: abandoned cart recovery, post-purchase and win-back flows by WhatsApp, email and SMS that raise repeat orders. Free CRM plan."
+keywords: "ecommerce CRM, CRM for ecommerce, retention marketing agency, ecommerce retention marketing, abandoned cart recovery, WhatsApp marketing for stores, customer lifetime value"
+last_modified_at: 2027-01-02
 tag: "CRM systems"
-h1: "CRM systems for online stores: customers who bought once come back"
+h1: "Ecommerce CRM: customers who bought once come back"
 lead: "We build a system that follows up with past customers at the right moment, based on what they bought and what they did next, raising repeat purchases and customer value for less than the cost of winning new customers."
 cta: "Get a free CRM plan for your store"
 stats:
@@ -73,6 +73,16 @@ faq:
 Stores spend most of their budget winning new customers through [Google Ads](/en/google-ads/) and social media, then never speak to the customer again once the order arrives. The result is that every sale needs new ad spend, and profit stays limited no matter how much sales grow.
 
 **A CRM system** changes that equation. Instead of paying to reach the same customer again, you reach them with a message at the right moment: a few days after delivery, when the product they bought is about to run out, or when they've been away from your store longer than usual.
+
+## Abandoned cart recovery is where most stores should start
+
+A shopper who added a product and left has already told you what they want. That makes this flow the simplest CRM win to build and to measure:
+
+1. **First message:** a short reminder with the product and a link back to the same cart.
+2. **Second message:** an answer to the usual doubt, such as delivery time, returns or payment options.
+3. **Last message:** an incentive only if your margin allows it, and not for every customer, so people don't learn to wait for a discount.
+
+Once it runs, we move to post-purchase and win-back flows, where repeat orders grow.
 
 ## CRM completes SEO and ads
 

@@ -5,12 +5,12 @@ ref: svc-ads
 svc: ads
 order: 2
 permalink: /en/google-ads/
-seo_title: "Google Ads Management for Ecommerce Stores | Shopping & PMax"
-description: "Google Ads management for online stores in Saudi Arabia and the Gulf: Shopping, Performance Max, Search and YouTube campaigns run for profit, not clicks. Get a free review of your ad account."
-keywords: "Google Ads management, ecommerce Google Ads, Google Shopping ads, Performance Max management, Google Ads agency, PPC for online stores, ROAS"
-last_modified_at: 2026-12-13
+seo_title: "Ecommerce PPC Agency: Google Shopping Management"
+description: "An ecommerce PPC agency for Google Shopping, Performance Max, Search and YouTube, managed for profit instead of clicks. Get a free account review."
+keywords: "ecommerce PPC agency, Google Shopping management, Google Shopping agency, Google Shopping management services, ecommerce Google Ads, Google Ads management, Performance Max management"
+last_modified_at: 2027-01-02
 tag: "Google Ads"
-h1: "Google Ads management for online stores: every dollar measured by what comes back"
+h1: "Ecommerce PPC agency: Google Ads and Shopping run for profit"
 lead: "We run your Google Ads campaigns for profit, not clicks: structure by product margin, correct conversion tracking, and a clear monthly report of what was spent and what came back."
 cta: "Get a free ad account review"
 stats:
@@ -85,6 +85,20 @@ So we don't start by raising the budget. We fix the foundation first: **correct 
 ## Shopping campaigns need a healthy Merchant Center
 
 Shopping and Performance Max ads depend entirely on your product feed in Merchant Center. A disapproved product or suspended account stops those campaigns instantly. That's why feed review is part of our campaign management, and if the account is suspended we start with [fixing Merchant Center](/en/merchant-center/) before spending anything.
+
+## What Google Shopping management includes
+
+Shopping has no keyword list to bid on, so the work happens in other places:
+
+| Part | What we manage |
+|---|---|
+| Product titles and attributes | Put the words buyers search for into the feed, because Google matches searches to your product data |
+| Campaign structure | Split products by margin and performance, so weak products don't spend the strong ones' budget |
+| Search terms | Exclude searches that bring clicks and no orders |
+| Bids and budget | Set return targets from your real margin, not an average |
+| Product status | Catch disapprovals before they stop a best seller |
+
+Planning to run it yourself? Our guide to [Google Shopping ads with Merchant Center](/en/blog/google-shopping-ads-merchant-center/) walks through the first campaign.
 
 ## Ads, SEO and CRM work together
 
