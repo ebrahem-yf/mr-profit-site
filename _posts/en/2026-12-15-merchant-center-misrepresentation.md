@@ -1,13 +1,13 @@
 ---
 slug: merchant-center-misrepresentation
 title: "Misrepresentation in Google Merchant Center: what it means and how to avoid it"
-seo_title: "Google Merchant Center Misrepresentation: Causes and How to Fix It Step by Step"
+seo_title: "Google Merchant Center Misrepresentation: How to Fix It"
 description: "What does Misrepresentation mean in Google Merchant Center? Its six categories, when an account is suspended without warning, and how to check your store page by page before requesting a review."
 keywords: "Merchant Center misrepresentation, Google Merchant Center misrepresentation, misrepresentation policy, Merchant Center suspension, fix misrepresentation"
 category_label: "Merchant Center"
 image: /assets/img/uploads/merchant-center-misrepresentation-cover.webp
 image_alt: "An online store page examined under a magnifying glass for causes of misrepresentation in Google Merchant Center"
-last_modified_at: 2026-12-20
+last_modified_at: 2027-01-02
 ref: post-gmc-misrepresentation
 date: 2026-12-15 10:00:00 +0300
 faq:
@@ -28,6 +28,25 @@ faq:
 **Misrepresentation in Google Merchant Center** means Google believes your store presents itself or its products inaccurately, or hides information a buyer needs before purchasing: who is selling, how much they'll actually pay, when the order will arrive and how to return it. It's the most widespread cause of Merchant Center suspensions for stores in the Arab world.
 
 It's important to understand from the start that this label doesn't always mean you're a fraud. Most stores that get the message are real stores selling real products, but they forgot something that would make a stranger trust them. This article explains the policy in depth and gives you a way to check your store page by page.
+
+## How to fix misrepresentation: the quick checklist
+
+Work through this list before you click "Request review". Each item is explained further down.
+
+1. **Read the message** and find which of the [six categories](#the-six-categories-of-misrepresentation-in-google-merchant-center) it points to.
+2. **Show who you are:** business name, phone, email and address in the footer and contact page, matching your Merchant Center account.
+3. **Show the full price early:** taxes, shipping and cash-on-delivery fees before the last checkout step.
+4. **Remove fake urgency:** timers that reset and "before" prices you never charged.
+5. **State the real delivery time** and where orders ship from.
+6. **Keep one return policy**, with the same text everywhere.
+7. **Complete business verification** if Google asks for it under "Needs attention".
+8. **Request the review once**, after everything above is done. Our guide to [requesting a Merchant Center review](/en/blog/merchant-center-reinstatement/) covers the button and the waiting period.
+
+### A real result: misrepresentation cleared after review
+
+This is the email Google sent for an account we worked on. We've hidden the account details to protect the client. It confirms the misrepresentation review was completed and the issue no longer appears in the account.
+
+<img src="/assets/img/work/gmc-02.webp" alt="Email from Google Merchant Center confirming the misrepresentation review is complete and the issue no longer appears in the account" width="1280" height="746" loading="lazy" decoding="async">
 
 ## What is the Google Merchant Center misrepresentation policy?
 

@@ -1,13 +1,13 @@
 ---
 slug: google-merchant-center-guide
 title: "Google Merchant Center: the complete guide to showing your store's products on Google"
-seo_title: "Google Merchant Center Guide for Online Stores: From Sign-up to Sales"
+seo_title: "Google Merchant Center Guide: From Sign-up to Sales"
 description: "Learn how Google Merchant Center works: where your products appear, account requirements, connecting Salla and Shopify, and why products get disapproved or suspended. Read the guide and start selling on Google."
 keywords: "Google Merchant Center, Merchant Center guide, Merchant Center account, free listings, Google Shopping ads, product feed"
 category_label: "Merchant Center"
 image: /assets/img/uploads/google-merchant-center-guide-cover.webp
 image_alt: "A product card showing in Google search results with price and rating after the store was connected to Google Merchant Center"
-last_modified_at: 2026-12-20
+last_modified_at: 2027-01-02
 ref: post-gmc-guide
 date: 2026-12-13 18:00:00 +0300
 faq:
@@ -28,6 +28,20 @@ faq:
 **Google Merchant Center** is a free Google tool where you upload your store's product data: name, price, image and availability. Once Google approves that data, your products can appear in Google Search, the Shopping tab, Images, YouTube and more, either for free or through paid Shopping ads.
 
 In short: if you run an online store and want shoppers to see your product with its image and price before they click, this is the way. But the same road has a dangerous bend called suspension, and we cover it honestly in this guide.
+
+## Where should you start?
+
+If you already know what you need, go straight to the detailed article:
+
+| Your situation | Read |
+|---|---|
+| You don't have an account yet | [Create an account and connect your store](/en/blog/google-merchant-center-setup/) |
+| Products are disapproved or show warnings | [Feed errors and how to fix them](/en/blog/google-merchant-feed-errors/) |
+| You got a misrepresentation message | [Fix Merchant Center misrepresentation](/en/blog/merchant-center-misrepresentation/) |
+| The account is suspended and you don't know why | [Common suspension causes](/en/blog/merchant-center-suspension/) |
+| You fixed the problem and want the account back | [Request a review](/en/blog/merchant-center-reinstatement/) |
+| You want to show products without ads | [Free listings](/en/blog/google-merchant-free-listings/) |
+| You're ready for paid ads | [Set up Shopping ads](/en/blog/google-shopping-ads-merchant-center/) |
 
 ## What is Google Merchant Center and why does it matter for your store?
 
@@ -89,24 +103,11 @@ If you want an example of clear, easy-to-find contact details, see how we laid o
 
 > A tip from the field: open your store on a phone that has never visited it and act like a new visitor. Can you find the contact number and return policy within seconds? If you can't, a Google reviewer won't either.
 
-## How do you connect your store to Google Merchant Center?
+## How do you connect your store?
 
-The method depends on your platform, but the result is the same: a link or app that sends your products to Merchant Center and updates them automatically.
+The method depends on your platform: Salla uses an app that generates a product file link, Shopify uses the "Google & YouTube" app, and any other platform can upload a product file or a link that updates automatically. The result is the same: your products reach Merchant Center and stay up to date.
 
-### Salla stores
-
-According to [Salla's official connection guide](https://help.salla.sa/article/1983067357){:target="_blank" rel="noopener"}, the process has two stages:
-
-- **In the Salla dashboard:** install the Google Merchant Center app from the app store, then copy the file link it generates.
-- **In Merchant Center:** enter your business details and address, confirm your phone number and claim your store through its URL. After setting up shipping, choose to add products from a file and paste the link you copied.
-
-### Shopify stores
-
-Shopify uses the "Google & YouTube" app, which connects the store to your account and syncs products automatically. After connecting, check the Products tab in Merchant Center to make sure every product arrived without errors.
-
-### The general method for any platform
-
-If your platform has no ready-made integration, you can upload a product file (Google Sheets, CSV or XML) or add a link that updates automatically. What matters is that price and availability update regularly, because a mismatch between the file and the store is one of the most common reasons for disapproval.
+What matters most is that price and availability update regularly, because a mismatch between the file and the store is a common reason for disapproval. For every screen and field, follow our step-by-step [Google Merchant Center setup guide](/en/blog/google-merchant-center-setup/).
 
 ## The product feed: the heart of Merchant Center
 

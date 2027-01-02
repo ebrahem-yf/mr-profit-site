@@ -1,7 +1,7 @@
 ---
 slug: google-merchant-center-setup
 title: "How to create a Google Merchant Center account and connect your store, step by step"
-seo_title: "Google Merchant Center Setup: Create an Account and Connect Your Store (2026)"
+seo_title: "Google Merchant Center Setup: Step-by-Step Guide (2026)"
 description: "How to create a Google Merchant Center account from scratch: business details, website verification, return policy, connecting Salla and Shopify, and the mistakes that cause disapprovals. Set up your account now."
 keywords: "create Google Merchant Center account, Google Merchant Center setup, connect Salla to Merchant Center, Merchant Center website verification, Merchant Center return policy"
 category_label: "Merchant Center"
