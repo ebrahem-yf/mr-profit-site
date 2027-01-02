@@ -1,13 +1,13 @@
 ---
 slug: google-merchant-feed-errors
-title: "Google Merchant Center product feed: common disapproval errors and how to fix them"
-seo_title: "Google Merchant Center Feed Errors: Common Disapprovals and Fixes"
-description: "A guide to the Google Merchant Center product feed: required attributes, the most common disapproval errors such as price mismatch and small images, and the 500×500 pixel requirement in 2027. Fix your feed now."
-keywords: "Google Merchant Center feed errors, product feed errors, Merchant Center disapproved products, mismatched product price, Merchant Center product data specification"
+title: "Google Merchant Center disapproved products: how to fix them"
+seo_title: "Merchant Center Disapproved Products: Feed Errors & Fixes"
+description: "Products disapproved in Merchant Center? Fix price mismatches, small images, GTIN errors and missing attributes, and get ready for the 2027 image rule."
+keywords: "Google Merchant Center disapproved products, Merchant Center feed errors, mismatched product price, preemptive item disapproval, product data specification"
 category_label: "Merchant Center"
 image: /assets/img/uploads/google-merchant-feed-errors-cover.webp
 image_alt: "A Google Merchant Center product feed table showing a product disapproved because its price doesn't match the product page"
-last_modified_at: 2026-12-20
+last_modified_at: 2027-01-02
 ref: post-gmc-feed-errors
 date: 2026-12-17 10:00:00 +0300
 faq:
@@ -23,7 +23,7 @@ faq:
     a: "No. Google advises not to submit this attribute when in doubt, because the code must pass GS1 validation. If the product has no manufacturer-assigned GTIN, use MPN together with the brand."
 ---
 
-**The Google Merchant Center product feed** is the data you send about each product: name, price, image, availability, link and more. Most product disapprovals are caused by an error in this data, not a policy violation: a feed price that doesn't match the product page, an image smaller than required, an incorrect GTIN, or a link that doesn't work.
+**The Google Merchant Center product feed** is the data you send about each product: name, price, image, availability, link and more. When products are **disapproved**, the cause is often an error in this data rather than a policy violation: a feed price that doesn't match the product page, an image smaller than required, an incorrect GTIN, or a link that doesn't work.
 
 The good news is that feed errors are the easiest thing to fix in Merchant Center, because Google tells you exactly where the problem is. But there's an important change coming on January 31, 2027 for images, and if you don't prepare for it, products that work fine today may be disapproved.
 
@@ -62,11 +62,30 @@ A **GTIN** must pass GS1 validation, meaning the check digit must be correct and
 
 <img src="/assets/img/uploads/google-merchant-feed-errors-attributes.webp" alt="The core attributes in a Google Merchant Center product feed and their limits, such as a 150-character title and a 5,000-character description" width="1200" height="675" loading="lazy" decoding="async">
 
+## Warning, disapproval or suspension: what are you looking at?
+
+The same table in Merchant Center can hold three very different problems. [Google separates them like this](https://support.google.com/merchants/answer/12153802){:target="_blank" rel="noopener"}:
+
+| Status | What it affects | Is the product still showing? |
+|---|---|---|
+| Warning | One product or a group | Yes, but performance may be limited |
+| Disapproval | The product itself | No |
+| Preemptive item disapproval | Products whose price or availability doesn't match the page | No, and a review is needed |
+| Account suspension | The whole store | Nothing shows |
+
+Preemptive disapproval deserves attention. Google uses it only for price and availability mismatches, and treats it as an account-level matter even though other products keep showing. Seeing it means your feed and your store disagree often enough for Google to step in.
+
+### Where do you find disapproved products?
+
+Open **Products**, then the **Needs attention** tab. From there you can filter by issue, or download the list as a CSV file. The "Priority fixes" toggle shows only the issues likely to have a medium or high impact, so turn it off when you want to see everything.
+
+One product can also be approved in one country and disapproved in another. Check the country column before you assume the whole product is down.
+
 ## The most common disapproval errors in product feeds
 
 ### 1. Mismatched product price
 
-The single most common Merchant Center error. Googlebot compares the price attribute in the feed with the price on the product page or in its structured data, and if they differ, the product is disapproved. [Google's page on fixing this error](https://support.google.com/merchants/answer/12159029?hl=en){:target="_blank" rel="noopener"} lists common causes:
+One of the errors stores meet most often. Googlebot compares the price attribute in the feed with the price on the product page or in its structured data, and if they differ, the product is disapproved. [Google's page on fixing this error](https://support.google.com/merchants/answer/12159029?hl=en){:target="_blank" rel="noopener"} lists common causes:
 
 - The website and the feed updating at different times.
 - Incorrect structured data on the product page.
@@ -90,7 +109,30 @@ A GTIN copied from another product, a brand written as "Generic", or identifier_
 
 The product link leads to a deleted page, redirects to the homepage, or is on a domain other than the one you verified in the account. Google requires the link to be on your verified domain.
 
-### 6. Weak titles and descriptions
+Two quieter causes belong here. The first is a **robots.txt** file that blocks Googlebot or Googlebot-Image, so Google can't open the page or the picture even though you can. The second is a server that slows down or fails under load, which often happens during the sale you've been preparing for.
+
+### 6. Missing clothing attributes
+
+Clothes and shoes need more than a title and a price. Google asks for four extra attributes:
+
+| Attribute | Write it like this | Avoid |
+|---|---|---|
+| gender | male, female or unisex | Leaving it out because the photo makes it obvious |
+| age_group | newborn, infant, toddler, kids or adult | "Ages 5-7" |
+| color | Red/Blue, main colour first | "Multicolor", "various" or a hex code |
+| size | One consistent system, such as M or 42 | Mixing EU and US sizes in one product |
+
+Give each size and colour its own row in the feed, and use the same **item_group_id** for all of them so Google knows they're one product. An abaya in three colours and four sizes is twelve rows, not one.
+
+### 7. Shipping that's missing or wrong
+
+If Merchant Center doesn't know what delivery costs in a country you target, the product may not be able to show there. Set shipping for each country, and check it again after you change couriers or your free-shipping threshold.
+
+### 8. Policy disapprovals
+
+Some disapprovals have nothing to do with data. Certain products are restricted or not allowed, and a health product can be refused because of one sentence in its description. Read the policy named in the message before editing. Changing the title of a prohibited product doesn't make it allowed, and trying to disguise it puts the whole account at risk.
+
+### 9. Weak titles and descriptions
 
 A two-word title that doesn't describe the product, a title stuffed with repeated words, or a description copied from the supplier with offers or links in it. These may not always get the product disapproved, but they weaken its visibility significantly.
 
@@ -116,6 +158,20 @@ In the same update, Google added new attributes starting April 14, 2026, includi
 
 ## How do you fix Merchant Center product feed errors?
 
+### Start with the cause, not the product
+
+Two hundred disapproved products rarely mean two hundred problems. Sort the list by issue and ask what the products have in common:
+
+| What they share | Where the cause usually is |
+|---|---|
+| All disapproved on the same day | A theme change, app update or price change |
+| All from one supplier | Identifiers, images or copied descriptions |
+| All in one country | Shipping, currency or language settings |
+| All on sale | Sale price dates or time zone |
+| All new products | A required field nobody fills in when adding items |
+
+Fix the shared cause once, then fix only what's left by hand.
+
 ### Fixing product by product
 
 According to Google, you start inside Merchant Center: open **Products**, then the **Needs attention** tab, filter the affected products, choose the product and **Edit product**, correct the value and save. This works well if only a few products are disapproved.
@@ -123,6 +179,20 @@ According to Google, you start inside Merchant Center: open **Products**, then t
 ### Fixing in bulk
 
 If the error repeats across dozens of products, download a CSV of the affected products, compare the values with your website, then re-upload the corrected data. Better still, fix the cause at the source, meaning in your store platform or the spreadsheet that generates the feed, not only in Merchant Center. Otherwise the error comes back with the next update.
+
+### Checking a price mismatch that looks correct
+
+You open the page and the price matches the feed, yet the disapproval stays. Check what Google sees, in this order:
+
+1. **Paste the product URL into the Rich Results Test** and read the price in the structured data. It may still hold the old one.
+2. **Look at the initial HTML.** If JavaScript writes the price after the page loads, Google may not see it. The price should be there from the start.
+3. **Open the page from another country or in another currency.** Currency converters often change the visible price and leave the base price in the code.
+4. **Check the sale dates and time zone.** A sale that ends at midnight in Riyadh doesn't end at midnight everywhere.
+5. **Check for a minimum quantity.** If customers must buy two, the price of one isn't the price they pay.
+
+### Automatic updates: a safety net, not a solution
+
+In the Automations tab under Products, you can let Google update price and availability from your product pages when they differ from the feed. Google recommends it to lower the risk of preemptive disapprovals. It works only as well as your structured data, so confirm that first. And keep fixing the source: a net is there for the day you slip, not for daily use.
 
 ### After fixing
 
@@ -188,6 +258,19 @@ A home goods store launches its White Friday sale at midnight. The owner changes
 The reason is simple and painful: the feed updates once a day at a fixed time, while the prices changed at midnight. For hours Google saw two different prices for each product, so it disapproved them.
 
 The fix wasn't in Merchant Center, it was in how the store worked. The next season, the owner scheduled a feed update right after changing prices, and used the sale price attribute with start and end dates instead of editing the base price by hand. The season passed with hardly any disapprovals, and discounted products showed with their new price at the right time.
+
+## A 15-minute check before every big sale
+
+Most feed emergencies arrive on the busiest day. Before changing prices for a season, run through this:
+
+- Does the feed update straight after the prices change, not the next morning?
+- Is the discount sent as a sale price with a start and end date?
+- Do the structured data and the page show the same sale price?
+- Are bestsellers marked out of stock as soon as they sell out?
+- Are the images free of "50% OFF" text?
+- Is someone checking the Needs attention tab in the first hours?
+
+Try it on three products the day before. If they survive the change, the other three hundred probably will too.
 
 ## When do you need help with your product feed?
 
