@@ -1,8 +1,8 @@
 ---
 slug: merchant-center-misrepresentation
-title: "Misrepresentation in Google Merchant Center: what it means and how to avoid it"
+title: "Google Merchant Center misrepresentation: causes and fixes"
 seo_title: "Google Merchant Center Misrepresentation: How to Fix It"
-description: "What does Misrepresentation mean in Google Merchant Center? Its six categories, when an account is suspended without warning, and how to check your store page by page before requesting a review."
+description: "Google Merchant Center misrepresentation explained: the six policy categories, which ones suspend without warning, and a page-by-page check to run first."
 keywords: "Merchant Center misrepresentation, Google Merchant Center misrepresentation, misrepresentation policy, Merchant Center suspension, fix misrepresentation"
 category_label: "Merchant Center"
 image: /assets/img/uploads/merchant-center-misrepresentation-cover.webp
@@ -25,15 +25,15 @@ faq:
     a: "Yes, Google offers an appeal option, but warns that you may only have one chance to appeal an issue. So don't appeal until you're sure your store doesn't contain what the message mentions."
 ---
 
-**Misrepresentation in Google Merchant Center** means Google believes your store presents itself or its products inaccurately, or hides information a buyer needs before purchasing: who is selling, how much they'll actually pay, when the order will arrive and how to return it. It's the most widespread cause of Merchant Center suspensions for stores in the Arab world.
+**Misrepresentation in Google Merchant Center** means Google believes your store presents itself or its products inaccurately, or hides information a buyer needs before purchasing: who is selling, how much they'll actually pay, when the order will arrive and how to return it. It can lead to a warning or to the suspension of the whole account, depending on which part of the policy is involved.
 
-It's important to understand from the start that this label doesn't always mean you're a fraud. Most stores that get the message are real stores selling real products, but they forgot something that would make a stranger trust them. This article explains the policy in depth and gives you a way to check your store page by page.
+It's important to understand from the start that this label doesn't always mean you're a fraud. Real stores selling real products get this message too, often because they forgot something that would make a stranger trust them. This article explains the policy in depth and gives you a way to check your store page by page.
 
 ## How to fix misrepresentation: the quick checklist
 
 Work through this list before you click "Request review". Each item is explained further down.
 
-1. **Read the message** and find which of the [six categories](#the-six-categories-of-misrepresentation-in-google-merchant-center) it points to.
+1. **Read the message** and find which of the [six categories](#the-six-violation-categories) it points to.
 2. **Show who you are:** business name, phone, email and address in the footer and contact page, matching your Merchant Center account.
 3. **Show the full price early:** taxes, shipping and cash-on-delivery fees before the last checkout step.
 4. **Remove fake urgency:** timers that reset and "before" prices you never charged.
@@ -42,9 +42,9 @@ Work through this list before you click "Request review". Each item is explained
 7. **Complete business verification** if Google asks for it under "Needs attention".
 8. **Request the review once**, after everything above is done. Our guide to [requesting a Merchant Center review](/en/blog/merchant-center-reinstatement/) covers the button and the waiting period.
 
-### A real result: misrepresentation cleared after review
+### A real result: cleared after review
 
-This is the email Google sent for an account we worked on. We've hidden the account details to protect the client. It confirms the misrepresentation review was completed and the issue no longer appears in the account.
+This is the email Google sent for an account we worked on. We've hidden the account details to protect the client. It confirms the review was completed and the issue no longer appears in the account.
 
 <img src="/assets/img/work/gmc-02.webp" alt="Email from Google Merchant Center confirming the misrepresentation review is complete and the issue no longer appears in the account" width="1280" height="746" loading="lazy" decoding="async">
 
@@ -61,9 +61,9 @@ Notice that the key word here is "trust". The Google reviewer doesn't know you, 
 
 Because a shopper who clicks a product in Google Shopping implicitly trusts that Google showed them a trustworthy store. If they buy and the order never arrives, or they pay more than they expected, part of the blame falls on Google. So Google protects its reputation before it protects your sales.
 
-## The six categories of misrepresentation in Google Merchant Center
+## The six violation categories
 
-Google divides misrepresentation violations into six categories, and stresses that the examples are not exhaustive. Knowing which category your message mentions gets you halfway there.
+Google divides these violations into six categories, and stresses that the examples are not exhaustive. Knowing which category your message mentions gets you halfway there.
 
 | Category | Examples from Google's policy | Is there a warning first? |
 |---|---|---|
@@ -78,9 +78,21 @@ For an ordinary online store, the first, third and fourth categories are the mos
 
 <img src="/assets/img/uploads/merchant-center-misrepresentation-categories.webp" alt="The six categories of misrepresentation in Google Merchant Center, and which lead to immediate suspension and which come with a warning" width="1200" height="675" loading="lazy" decoding="async">
 
-## Common signs of misrepresentation in online stores
+### What does your message actually say?
 
-Merchant Center policy is written in general language, but applying it to a store in Riyadh or Dubai shows up in very specific details. These are the most common:
+Before you touch the website, read the email and the banner in Merchant Center again. The type of message decides how much time you have:
+
+| What you received | What happens to your products | Your deadline |
+|---|---|---|
+| Warning | They keep showing, possibly less | 7 or 28 calendar days |
+| Suspension | They stop showing across Google | None, but every day offline costs you |
+| Limited visibility | They show in fewer places | Check the email for the reason |
+
+During a warning period, [Google lets you request one courtesy review](https://support.google.com/merchants/answer/13585221){:target="_blank" rel="noopener"}. If you don't use it, Google looks at the store again when the period ends, and unresolved issues turn into a suspension. So a warning isn't something to park until next week. It's the cheapest time to fix the problem, because you're still selling.
+
+## Common signs in online stores
+
+Merchant Center policy is written in general language, but applying it to a store in Riyadh or Dubai shows up in very specific details. Look for these first:
 
 ### An unclear identity
 
@@ -105,6 +117,16 @@ The return policy exists, but nobody can reach it without searching, or it says 
 ### Claims bigger than the product
 
 "Stops hair loss for good in a week", "the only original in Saudi Arabia", "approved by the Ministry of Health" with no evidence. Personal care products and supplements in particular need careful language, because unreliable claims are a category of their own in the policy.
+
+### Borrowed trust
+
+Payment logos for methods you don't accept. A "Verified Store" badge nobody issued. Logos of newspapers that never wrote about you. "Official distributor" without an agreement. The policy prohibits implying a relationship or endorsement that doesn't exist, and these details are easy for a reviewer to check.
+
+Reviews belong here too. Forty five-star reviews written on the same day, or reviews copied from another seller's listing, do more damage than having none.
+
+### A name that changes from place to place
+
+The logo says one name, the invoice says another, the domain suggests a third, and the business name in Merchant Center is a fourth. Each may have an innocent reason, such as a rebrand or a parent company. But a stranger can't know that. If your legal name and trading name differ, say so in one line on the About and Contact pages.
 
 ## The other side: why sales depend on the same things
 
@@ -154,6 +176,36 @@ The reviewer doesn't see this step directly, but it completes the picture. Order
 
 <img src="/assets/img/uploads/merchant-center-misrepresentation-audit.webp" alt="The path for checking a store before requesting a misrepresentation review in Google Merchant Center, from the homepage to checkout" width="1200" height="675" loading="lazy" decoding="async">
 
+### 7. Outside your website
+
+Search for your store's name in a private window. Old social accounts with a different phone number, a map listing with a closed branch, or a marketplace page with other prices can all contradict what your site says. Update what you control and close what you no longer use.
+
+## Before and after: sentences that cause trouble
+
+The fix is often a matter of rewriting a few lines. These are examples of wording to replace:
+
+| Risky wording | Clearer wording |
+|---|---|
+| "Fast delivery" on goods shipped from abroad | "Ships from China. Arrives in 10 to 15 days" |
+| "Was 400, now 199" when it never sold at 400 | "199 SAR" |
+| "Contact us about returns" | "Return within 14 days of delivery. You pay return shipping of 25 SAR" |
+| "The number one store in the Gulf" | "We've sold home coffee equipment since 2021" |
+| "Cures acne in a week" | "A daily cleanser for oily skin" |
+
+Use your own true numbers, of course. The point is the pattern: a specific fact the buyer can rely on, instead of a promise nobody can check.
+
+### If you run a dropshipping store
+
+Dropshipping isn't banned by name. What gets stores into trouble is hiding it. Check five things:
+
+- The product page shows a realistic delivery range for the customer's country.
+- The shipping page says where orders are sent from.
+- The return address is real, and the customer knows who pays to send the item back.
+- The return window starts on delivery, not on the day of purchase.
+- You've ordered from your own store at least once and timed it.
+
+If your supplier takes three weeks and that sounds bad on the page, the problem is the supplier, not the sentence. Hiding it only moves the complaint to after the sale.
+
 ## Where to add this information in Salla, Zid and Shopify
 
 Knowing isn't enough if you don't know where to put each piece of information in your store. The good news is that hosted platforms provide clear places for most of it, and in most cases you don't need a developer.
@@ -164,7 +216,7 @@ In Salla, Zid and Shopify you can create separate pages for About us, the refund
 
 ### Shipping information on the product page
 
-Add a short line under the price stating the approximate delivery time and shipping cost, or a link to it. This small line answers a question every buyer asks, and closes one of the doors to misrepresentation in Merchant Center.
+Add a short line under the price stating the approximate delivery time and shipping cost, or a link to it. This small line answers a question every buyer asks, and closes one of the gaps a reviewer looks for.
 
 ### Cash-on-delivery fees
 
@@ -176,15 +228,31 @@ Check the store name, email and phone number in the platform's own settings, bec
 
 ## Misrepresentation in free listings vs. ads: is it different?
 
-Google has a misrepresentation policy page for [free listings](https://support.google.com/merchants/answer/12079606){:target="_blank" rel="noopener"} and another for Shopping ads. The substance is nearly the same in both: accuracy, disclosure before commitment, a correct identity and clear return policies.
+Google has a policy page for [free listings](https://support.google.com/merchants/answer/12079606){:target="_blank" rel="noopener"} and another for Shopping ads. The substance is nearly the same in both: accuracy, disclosure before commitment, a correct identity and clear return policies.
 
 Since September 2026 Google has merged the ads and free listings policies into one set called "Shopping policies", and confirmed the merge doesn't mean stricter enforcement. In practice, a store that follows the policy in its ads follows it in free listings too, and vice versa. There's no lighter standard because you aren't paying.
 
-## After fixing misrepresentation in Merchant Center: verification and review
+## After the fixes: verification and review
 
-When you've finished checking and fixing, don't click the review button straight away. In misrepresentation and store transparency cases, Google asks you to complete business verification first if you're asked to, by submitting ID or documents from the "Needs attention" section.
+When you've finished checking and fixing, don't click the review button straight away. In these cases, Google asks you to complete business verification first if you're asked to, by submitting ID or documents from the "Needs attention" section.
 
 Then request a review and write down exactly what you changed. Remember that account reviews usually take 7 business days according to Google, and that repeated requests without real fixes can put you into a waiting period. We covered the review steps and what happens after a rejection in [why Google Merchant Center suspends accounts](/en/blog/merchant-center-suspension/), and our next article is dedicated entirely to [getting a suspended account back and writing the review request](/en/blog/merchant-center-reinstatement/).
+
+### How do you write the review request?
+
+Short and specific works better than long and emotional. Something like:
+
+> We reviewed the whole store against the Misrepresentation policy. We removed the countdown timer and the old prices on 40 products, added the cash-on-delivery fee to product pages, and published one returns policy linked from the footer. Our business name and phone number now match the account settings.
+
+Only list what you've really done. Then keep a dated screenshot of every change, because you may need it if Google asks for more.
+
+### What if the review fails?
+
+Don't press the button again the same afternoon. According to [Google's review page](https://support.google.com/merchants/answer/13585221){:target="_blank" rel="noopener"}, a second unsuccessful attempt can start a one-week cool-down during which you can't request another review, it can get longer with each failure, and support can't shorten it.
+
+Use that time differently. Ask two people who've never seen your store to find out who owns it, what one product costs delivered, and how to return it. Where they hesitate is where the reviewer may have hesitated too. Our guide to [reinstating a suspended account](/en/blog/merchant-center-reinstatement/) covers the next attempt in detail.
+
+And don't open a new account to get around the suspension. The problem is in the store, so it will follow you there.
 
 ## Illustrative example: the discount that cost a whole season
 
@@ -198,7 +266,7 @@ When he sat down and read the policy calmly, he saw his store through a stranger
 
 He removed the fake discount, showed the cash-on-delivery fee on the product page, and added a real About us page. The account came back after review. The conversion rate dipped a little at first, but returns and complaints dropped with it, and sales settled on a foundation that doesn't shake with every message from Google.
 
-## How to prevent misrepresentation in Merchant Center from the start
+## How to prevent the problem from the start
 
 - Write every offer as if a reviewer will check it tomorrow.
 - Make the displayed price the final price, or state the fees next to it.
