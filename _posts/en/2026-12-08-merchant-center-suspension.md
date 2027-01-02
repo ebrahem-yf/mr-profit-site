@@ -1,11 +1,12 @@
 ---
 slug: merchant-center-suspension
 title: "Why does Google Merchant Center suspend accounts? Common causes and how to fix them"
+seo_title: "Google Merchant Center Suspended? Causes and Fixes"
 description: "The most common reasons Merchant Center accounts get suspended, and how to fix each one before you request a review from Google."
 keywords: "Merchant Center suspension, misrepresentation policy, Google Shopping suspended, Merchant Center fix"
 category_label: "Merchant Center"
 ref: post-gmc-suspension
-last_modified_at: 2026-12-25
+last_modified_at: 2027-01-02
 date: 2026-12-08 10:00:00 +0300
 ---
 
@@ -19,6 +20,8 @@ This is the most common cause. Google isn't saying you're a scammer. It's saying
 - **Written policies:** returns and refunds, shipping, privacy, and terms and conditions.
 - **An About page** explaining who runs the store.
 - **Honest prices and offers:** no fake discounts or fake countdown timers.
+
+For the full policy and a page-by-page check, see [how to fix Merchant Center misrepresentation](/en/blog/merchant-center-misrepresentation/).
 
 > Make sure links to these pages appear in the footer of every page of your store.
 

@@ -1,6 +1,7 @@
 ---
 slug: store-speed-seo
 title: "Store speed and SEO: five changes that lift rankings and sales together"
+seo_title: "Store Speed and SEO: 5 Fixes for Rankings and Sales"
 description: "How your store's mobile speed affects Google rankings and conversion rate, plus five practical changes for Salla, Zid and Shopify stores."
 keywords: "store speed, ecommerce SEO, Core Web Vitals, conversion rate optimization, Shopify SEO, Salla SEO"
 category_label: "SEO"
