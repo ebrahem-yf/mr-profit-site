@@ -1,13 +1,13 @@
 ---
 slug: google-merchant-free-listings
 title: "القوائم المجانية في جوجل ميرشنت: ظهور منتجاتك دون إعلانات"
-seo_title: "القوائم المجانية في جوجل ميرشنت: ظهور منتجاتك دون إعلانات"
+seo_title: "القوائم المجانية في قوقل ميرشنت: اعرض منتجاتك بلا إعلانات"
 description: "كيف تعمل القوائم المجانية في جوجل ميرشنت، وأين تظهر منتجاتك، وكيف ترفع ظهورها دون دفع، وما الذي تغيّر في تقارير 2026. ابدأ بتحسين قوائمك المجانية اليوم."
 keywords: "القوائم المجانية جوجل ميرشنت, جوجل ميرشنت, Free listings Merchant Center, ظهور المنتجات مجاناً في جوجل, جوجل ميرشنت سنتر, تبويب التسوق جوجل"
 category_label: "Merchant Center"
 image: /assets/img/uploads/google-merchant-free-listings-cover.webp
 image_alt: "منتج يظهر مجاناً في بحث Google وصور Google وتبويب التسوق عبر القوائم المجانية في جوجل ميرشنت"
-last_modified_at: 2026-12-25
+last_modified_at: 2027-01-02
 ref: post-gmc-free-listings
 date: 2026-12-19 10:00:00 +0300
 faq:

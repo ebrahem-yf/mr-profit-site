@@ -33,15 +33,13 @@
     }
 {%- if page.layout == 'home' %},
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": "{{ home_url | absolute_url }}#service",
       "name": {{ org_local | jsonify }},
       "url": {{ home_url | absolute_url | jsonify }},
       "image": {{ '/assets/img/og.png' | absolute_url | jsonify }},
-      "telephone": {{ s.phone | jsonify }},
-      "email": {{ s.email | jsonify }},
       "areaServed": ["SA", "AE", "KW", "QA", "BH", "OM", "JO"],
-      "parentOrganization": { "@id": "{{ '/#org' | absolute_url }}" },
+      "provider": { "@id": "{{ '/#org' | absolute_url }}" },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": {{ t.services | jsonify }},
