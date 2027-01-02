@@ -5,12 +5,12 @@ ref: svc-gmc
 svc: gmc
 order: 3
 permalink: /en/merchant-center/
-seo_title: "Google Merchant Center Suspension Fix Service: We Handle It for You"
-description: "We fix Google Merchant Center problems for online stores: account suspensions for misrepresentation, disapproved products, product feed errors and new account setup. 200+ merchants helped. Get a free account check."
-keywords: "Merchant Center suspension fix, Google Merchant Center suspended, misrepresentation suspension, disapproved products, product feed management, Merchant Center help, website needs improvement"
-last_modified_at: 2026-12-25
+seo_title: "Google Merchant Center Help: Suspension & Feed Fixes"
+description: "Google Merchant Center help for online stores: suspensions, misrepresentation, disapproved products and feed errors. 200+ merchants helped. Free check."
+keywords: "Google Merchant Center help, Google Merchant Center support, Merchant Center suspension, Google Merchant Center agency, disapproved products, product feed management, website needs improvement"
+last_modified_at: 2027-01-02
 tag: "Merchant Center"
-h1: "Google Merchant Center fixes: we get your account and products back"
+h1: "Google Merchant Center help: get your products back online"
 lead: "Suspended account? Disapproved products? We diagnose the cause from Google's own policies, fix the store and the feed, then follow the review request until your products are back."
 cta: "Get a free Merchant Center check"
 stats:
